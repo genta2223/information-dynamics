@@ -22,4 +22,19 @@ Thumbs.db
 *.swp
 *~
 
+# LaTeX intermediate build artifacts (keep .tex, .bib, .pdf)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+papers/**/latex/*.log
+
 # Note: archive/ (read-only audit snapshot) and results/ are intentionally tracked.

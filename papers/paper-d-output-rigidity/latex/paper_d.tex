@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Post-Saturation Output-Margin Rigidity, Probabilistic Calibration Barriers, and Task-Dependent Feature Adaptation in Two-Layer ReLU Parity Transfer},
+  pdfauthor={Genta Sakaguchi}
+}
+
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\title{Post-Saturation Output-Margin Rigidity, Probabilistic Calibration Barriers, and Task-Dependent Feature Adaptation in Two-Layer ReLU Parity Transfer\thanks{Governance status: Technical text frozen; literature audit v1 completed; full independent GPU re-execution not yet completed (\texttt{TECHNICAL\_TEXT\_FROZEN | LITERATURE\_AUDIT\_COMPLETED\_V1 | FULL\_REPRODUCTION\_NOT\_COMPLETED}). Source manuscript: \code{papers/paper-d-output-rigidity/PAPER_D_REVISED.md}. Primary evidence artifacts: \code{results/audit_revisions/paperD_audit_revised_log.json}, \code{experiments/audit_revisions/val_d2_plus_audit_revised.py}. Supporting baseline artifacts: \code{results/raw/paperD_validationD2_log.json}, \code{experiments/original_extracted/val_d2_causal.py}, \code{experiments/original_extracted/val_d2_plus_calibration.py}.}}
+\author{Genta Sakaguchi}
+\date{December 9, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+After a neural classifier reaches a near-Bayes accuracy threshold on an initial noisy task, continued optimization substantially reorganizes both its output logits and hidden representations (\textbf{post-saturation consolidation}). Using a controlled 12-bit parity transfer benchmark where population cross-entropy and Kullback--Leibler (KL) divergence from the Bayes conditional predictor (population excess log loss) are evaluated exactly across all $2^{12} = 4{,}096$ input states (zero test-set sampling variance), we separate warm-start output-logit barriers from hidden-layer feature adaptation using two-sided $95\%$ Student-$t$ confidence intervals (\code{scipy.stats.t}).
+
+First, in a \textbf{deconfounded noise-rate sweep} fixing downstream task noise at $\varepsilon_{\text{new}} = 0.15$ while varying source-task label noise across $\varepsilon_{\text{old}} \in \{0.05, 0.15, 0.30\}$ ($10$ independent seeds per level), continued source training (\texttt{CP2} $\to$ \texttt{CP4}) reduces source-task population excess log loss to $0.00182\text{--}0.00243$ and drives mean absolute output logits close to the analytical Bayes optimum $a(\varepsilon_{\text{old}}) = \log\frac{1-\varepsilon_{\text{old}}}{\varepsilon_{\text{old}}}$. Upon switching to a task with clean-label correlation $\gamma \in \{-1, 0\}$, observed initial population excess log losses at \texttt{CP4} match the exact analytical barrier $\mathrm{KL}_{\text{init}}(\varepsilon_{\text{old}}, \varepsilon_{\text{new}}, \gamma) = \frac{1+\gamma}{2} D_{\text{same}} + \frac{1-\gamma}{2} D_{\text{flip}}$ within $< 0.7\%$ relative difference across all six conditions. Under fixed $\varepsilon_{\text{new}} = 0.15$, cleaner source tasks ($\varepsilon_{\text{old}}: 0.30 \to 0.05$) exhibit $21.4\times$ larger post-saturation warm-start transfer penalty on \texttt{Conflicting} ($-0.0187 \to -0.3990$) and $9.0\times$ larger penalty on \texttt{Partial-Orth} ($-0.0220 \to -0.1972$), while direction-preserving head scaling (\texttt{Shrink}, $c = 0.05$) recovers $84.2\%\text{--}97.1\%$ of the head-reinitialization gain.
+
+Second, within a $2 \times 2$ fixed-NTK explicit Euler numerical integration on a 256-point probe set ($\varepsilon = 0.15$, step-size halving sensitivity $< 0.05\%$), exact per-seed factorial decomposition $A - D = M + K + I$ demonstrates that initial logit shrinkage ($M > 0$) is the dominant source of transfer improvement within the \textbf{frozen-NTK linearized model}, whereas shrinking the body kernel alone ($K < 0$) slows adaptation, complemented by a positive nonlinear interaction ($I > 0$). Randomizing head direction at matched norm (\texttt{NormMatchedRand}) reduces initial mean $|z|$ ($1.7205 \to 0.7652$) while preserving $\mathrm{Tr}(K_{\text{body}})$ ($6243.9 \to 6970.7$, vs.\ $15.6$ under \texttt{Shrink}).
+
+Third, a \textbf{25-independent-seed evaluation} of our operational finite-horizon Feature Adaptation Benefit ($\Delta\mathrm{FAB}$, comparing \texttt{FrozenReset} minus \texttt{FullReset} discrete mean excess loss from \texttt{CP2} to \texttt{CP4} at $\varepsilon = 0.15$, including held-out-seed replication across $20$ previously unused random seeds) demonstrates an opposing shift on the tested orthogonal parity tasks: consolidation increases $\mathrm{FAB}$ on the 3-bit-overlapping task \texttt{Partial-Orth} ($\Delta\mathrm{FAB} = +0.00769 \pm 0.00166$, $95\%$ CI $[+0.00603, +0.00935]$, $p = 1.16 \times 10^{-9}$; 20 previously unused seeds: $+0.00808$, $95\%$ CI $[+0.00608, +0.01007]$; sign test $25/0$) while decreasing $\mathrm{FAB}$ on the disjoint-support task \texttt{Disjoint-Orth} ($\Delta\mathrm{FAB} = -0.00776 \pm 0.00257$, $95\%$ CI $[-0.01033, -0.00519]$, $p = 1.95 \times 10^{-6}$; 20 previously unused seeds: $-0.00713$, $95\%$ CI $[-0.00976, -0.00451]$; sign test $3/22$), with paired between-task difference $D = +0.01545 \pm 0.00308$ ($95\%$ CI $[+0.01238, +0.01853]$, $p = 2.45 \times 10^{-10}$).
+\end{abstract}
+
+\section{Introduction and Scope}
+\label{sec:intro}
+
+Continual and transfer learning systems frequently fine-tune a network after it has already approached peak classification accuracy on a source task. Recent continual-learning and warm-start studies have examined how extended training affects downstream adaptability, discussing mechanisms such as warm-start degradation, primacy bias, readout-layer degeneration, feature rank or spectral contraction, and loss of plasticity~\cite{AshAdams2020,Kumar2021,Nikishin2022,Lyle2023,Dohare2024,Lyle2024,Prakash2026,Ren2026}.
+
+A central methodological challenge in diagnosing post-saturation transfer penalties is that three distinct effects co-occur when a consolidated checkpoint (\texttt{CP4}) is compared against an early near-threshold checkpoint (\texttt{CP2}):
+\begin{enumerate}
+  \item \textbf{Probabilistic output-logit growth on the source task:} Under binary cross-entropy (BCE) with symmetric label noise $\varepsilon_{\text{old}} \in (0, 1/2)$, classification accuracy reaches its Bayes ceiling as soon as logits have the correct sign, whereas BCE loss continues to decrease until logits approach the finite Bayes-optimal magnitude $a(\varepsilon_{\text{old}}) = \log\frac{1-\varepsilon_{\text{old}}}{\varepsilon_{\text{old}}}$ (in contrast to unbounded margin growth on noiseless separable data~\cite{Soudry2018}, and distinct from post-saturation confidence miscalibration~\cite{Guo2017}).
+  \item \textbf{Readout-induced body-kernel scaling:} In a two-layer network $f(x) = w_2^\top \phi(W_1 x + b_1) + b_2$, scaling or reinitializing the readout weights $w_2$ alters initial output logits $z_0(x)$ and simultaneously modifies the first-layer (body) Neural Tangent Kernel~\cite{Jacot2018,Lee2019}; specifically, for fixed hidden parameters $(W_1, b_1)$ and fixed readout direction under uniform scaling $w_2 \to c w_2$, the body kernel scales quadratically as $K_{\text{body}}(c w_2) = c^2 K_{\text{body}}(w_2)$.
+  \item \textbf{Hidden-representation reorganization:} Continued optimization alters the hidden features $\Phi(x) = \phi(W_1 x + b_1)$ themselves (for instance, contracting empirical feature effective rank $R_\Phi$~\cite{RoyVetterli2007,Kumar2021,Prakash2026}), which can alter downstream learning even after the readout head is completely reinitialized.
+\end{enumerate}
+
+In this paper, we separate these three effects within an exact-population 12-bit parity benchmark (\texttt{ParityMLP}, width $256$, Adam $\mathrm{lr} = 4 \times 10^{-3}$). All primary statistical quantities in \code{results/audit_revisions/paperD_audit_revised_log.json} are reported with two-sided $95\%$ Student-$t$ confidence intervals ($t_{0.975, n-1} \cdot \mathrm{SE}$), deconfounded source-vs.-target noise sweeps, step-size-checked explicit Euler integrations, and 25-seed evaluation (including held-out-seed replication across $20$ previously unused random seeds) of the feature-adaptation contrast.
+
+\section{Exact-Population Benchmark and Statistical Protocol}
+\label{sec:protocol}
+
+\subsection{Complete $2^{12}$ Hypercube Enumeration and Tasks}
+
+Let $\mathcal{X} = \{-1, +1\}^{12}$ ($|\mathcal{X}| = 4{,}096$). Every state $x \in \mathcal{X}$ is enumerated deterministically in GPU memory (\texttt{X\_ALL}), eliminating finite-test-set sampling noise. Clean target functions $s_T \colon \mathcal{X} \to \{-1, +1\}$ are degree-4 parities:
+\begin{itemize}
+  \item \textbf{Source task (\texttt{Old}):} $s_{\text{Old}}(x) = x_0 x_1 x_2 x_3$.
+  \item \textbf{Partially shared orthogonal task (\texttt{Partial-Orth}):} $s_{\text{Partial-Orth}}(x) = x_0 x_1 x_2 x_4$ (shares $3$ of $4$ active bits with \texttt{Old}; exact population correlation $\gamma = \mathbb{E}_x[s_{\text{Old}}(x) s_{\text{Partial-Orth}}(x)] = 0$).
+  \item \textbf{Disjoint-support orthogonal task (\texttt{Disjoint-Orth}):} $s_{\text{Disjoint-Orth}}(x) = x_4 x_5 x_6 x_7$ (shares $0$ active bits with \texttt{Old}; $\gamma = 0$).
+  \item \textbf{Sign-inverted task (\texttt{Conflicting}):} $s_{\text{Conflicting}}(x) = -s_{\text{Old}}(x)$ ($\gamma = -1$).
+\end{itemize}
+
+For any task $T$ with symmetric label-flip noise $\varepsilon \in (0, 1/2)$, the true conditional probability is $q_{T,\varepsilon}(x) = \mathbb{P}(Y = 1 \mid X = x) = 1 - \varepsilon$ if $s_T(x) = +1$ and $\varepsilon$ if $s_T(x) = -1$. Given model logits $z(x) = f_\theta(x)$, the exact population BCE loss and exact \textbf{population excess log loss} (equivalently, \textbf{population KL divergence from the Bayes conditional predictor}) are
+\begin{align*}
+  \mathcal{L}_{T,\varepsilon}(\theta) &= \frac{1}{4096} \sum_{x \in \mathcal{X}} \Bigl[-q_{T,\varepsilon}(x)\log\sigma(z(x)) - \bigl(1 - q_{T,\varepsilon}(x)\bigr)\log\sigma(-z(x))\Bigr], \\
+  \mathrm{KL}_{T,\varepsilon}(\theta) &= \mathcal{L}_{T,\varepsilon}(\theta) - h(\varepsilon) = \frac{1}{4096} \sum_{x \in \mathcal{X}} \mathrm{KL}\!\Bigl(\mathrm{Bern}\bigl(q_{T,\varepsilon}(x)\bigr) \,\Big\|\, \mathrm{Bern}\bigl(\sigma(z(x))\bigr)\Bigr) \ge 0,
+\end{align*}
+where $h(\varepsilon) = -\varepsilon\log\varepsilon - (1-\varepsilon)\log(1-\varepsilon)$ is the Bayes-optimal cross-entropy floor (Bayes accuracy $1 - \varepsilon$). (Note that $\mathrm{KL}_{T,\varepsilon}(\theta)$ measures pointwise conditional probability divergence from $q_{T,\varepsilon}(x)$ rather than binned empirical reliability-diagram miscalibration.)
+
+\subsection{Architecture, Checkpoints (\texttt{CP2} vs.\ \texttt{CP4}), and Transfer Metric}
+
+We train a two-layer ReLU network \texttt{ParityMLP} ($d_{\text{in}} = 12$, hidden width $256$, scalar output with biases) on online minibatches of size $1{,}024$ drawn uniformly from $\mathcal{X}$ with noisy Bernoulli labels sampled from $q_{\text{Old},\varepsilon_{\text{old}}}$, using Adam ($\mathrm{lr} = 4 \times 10^{-3}$). Population metrics are evaluated every $10$ gradient steps:
+\begin{itemize}
+  \item \textbf{Near-threshold checkpoint (\texttt{CP2}):} Operationally defined as the first 10-step evaluation $t_{\text{CP2}}$ at which exact population accuracy on \texttt{Old} reaches $(1 - \varepsilon_{\text{old}}) - 0.01$ ($1$ percentage point below the Bayes accuracy ceiling).
+  \item \textbf{Consolidated checkpoint (\texttt{CP4}):} Exactly $t_{\text{CP4}} = t_{\text{CP2}} + 220$ steps of continued training on \texttt{Old} (\texttt{+200} steps in the supporting 6-intervention baseline \code{val_d2_causal.py}).
+\end{itemize}
+
+During downstream transfer to a target task $T$ with noise rate $\varepsilon_{\text{new}}$, we apply a readout intervention at step $0$, initialize a fresh Adam optimizer ($\mathrm{lr} = 4 \times 10^{-3}$), and train for $100$ steps (batch size $1{,}024$), recording exact population excess log loss $\mathrm{KL}_{T,\varepsilon_{\text{new}}}(\theta_t)$ at the $11$ discrete grid points $t \in \{0, 10, 20, \dots, 100\}$. Our transfer cost metric is the \textbf{discrete mean excess loss}:
+\[
+  \overline{\mathrm{KL}}_{0:100} := \frac{1}{11} \sum_{k=0}^{10} \mathrm{KL}_{T,\varepsilon_{\text{new}}}\bigl(\theta_{10k}\bigr)
+\]
+(lower values indicate faster adaptation toward the Bayes floor). Defining performance score $S = -\overline{\mathrm{KL}}_{0:100}$, the consolidation transfer gain under intervention $\mathcal{I}$ is $\Delta_{\mathcal{I}} := S(\mathrm{CP4}, \mathcal{I}) - S(\mathrm{CP2}, \mathcal{I}) = -\bigl(\overline{\mathrm{KL}}_{0:100}(\mathrm{CP4}, \mathcal{I}) - \overline{\mathrm{KL}}_{0:100}(\mathrm{CP2}, \mathcal{I})\bigr)$, so $\Delta_{\text{Full}} < 0$ (where \texttt{Full} denotes unmodified warm-start \texttt{Original}) quantifies post-saturation negative transfer.
+
+\subsection{Statistical Reporting Convention}
+
+Every confidence interval in \code{paperD_audit_revised_log.json} is a two-sided $95\%$ Student-$t$ interval $\bar{x} \pm t_{0.975, n-1} \cdot (s / \sqrt{n})$ with sample standard deviation $s$ (\texttt{ddof=1}, under the standard independent Gaussian seed/paired-difference model), accompanied by degrees of freedom $\mathrm{df} = n - 1$, two-sided $t$-test $p$-values, and distribution-free exact two-sided binomial sign tests for the 25-seed $\Delta\mathrm{FAB}$ replication.
+
+\section{Generalized Initial KL Barrier and Deconfounded Noise-Rate Sweep (Part 1)}
+\label{sec:part1}
+
+\subsection{Analytical Generalized Initial KL Divergence Under Separate Source and Target Noise}
+
+Suppose a source predictor matches the exact Bayes conditional distribution on \texttt{Old} with noise rate $\varepsilon_{\text{old}} \in (0, 1/2)$, so its output logit is $z^*(x) = a \, s_{\text{Old}}(x)$ where $a = \log\frac{1 - \varepsilon_{\text{old}}}{\varepsilon_{\text{old}}} > 0$ and $\sigma(z^*(x)) = 1 - \varepsilon_{\text{old}}$ when $s_{\text{Old}}(x) = +1$ (and $\varepsilon_{\text{old}}$ when $s_{\text{Old}}(x) = -1$). When evaluated at step $0$ on a target task $T$ with noise rate $\varepsilon_{\text{new}} \in (0, 1/2)$ and clean-label correlation $\gamma = \frac{1}{4096}\sum_{x \in \mathcal{X}} s_{\text{Old}}(x) s_T(x) \in [-1, 1]$, a fraction $\frac{1+\gamma}{2}$ of states satisfy $s_T(x) = s_{\text{Old}}(x)$ and a fraction $\frac{1-\gamma}{2}$ satisfy $s_T(x) = -s_{\text{Old}}(x)$. By symmetry of binary KL divergence under simultaneous bit-flip, we establish analytically the exact initial population excess log loss
+\[
+  \mathrm{KL}_{\text{init}}(\varepsilon_{\text{old}}, \varepsilon_{\text{new}}, \gamma) = \frac{1 + \gamma}{2}\, D_{\text{same}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}) + \frac{1 - \gamma}{2}\, D_{\text{flip}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}),
+\]
+where
+\begin{align*}
+  D_{\text{same}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}) &= (1 - \varepsilon_{\text{new}})\log\frac{1 - \varepsilon_{\text{new}}}{1 - \varepsilon_{\text{old}}} + \varepsilon_{\text{new}}\log\frac{\varepsilon_{\text{new}}}{\varepsilon_{\text{old}}}, \\
+  D_{\text{flip}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}) &= (1 - \varepsilon_{\text{new}})\log\frac{1 - \varepsilon_{\text{new}}}{\varepsilon_{\text{old}}} + \varepsilon_{\text{new}}\log\frac{\varepsilon_{\text{new}}}{1 - \varepsilon_{\text{old}}}.
+\end{align*}
+Equivalently, substituting $\log(1 + e^{\pm a}) = \pm \frac{a}{2} + \log(2\cosh(a/2))$ expresses the same barrier directly in terms of the source logit magnitude $a$:
+\[
+  \mathrm{KL}_{\text{init}}(a, \varepsilon_{\text{new}}, \gamma) = \log\bigl(2\cosh(a/2)\bigr) - \frac{(1 - 2\varepsilon_{\text{new}})\gamma a}{2} - h(\varepsilon_{\text{new}}).
+\]
+In the special case $\varepsilon_{\text{old}} = \varepsilon_{\text{new}} = \varepsilon$, $D_{\text{same}} = 0$ and $D_{\text{flip}} = (1 - 2\varepsilon)\log\frac{1-\varepsilon}{\varepsilon}$, recovering $\mathrm{KL}_{\text{init}} = \frac{1-\gamma}{2}(1 - 2\varepsilon)\log\frac{1-\varepsilon}{\varepsilon}$. Fixing $\varepsilon_{\text{new}}$ while varying $\varepsilon_{\text{old}}$ prevents confounding source logit scale with changes in target-task label noise and target entropy $h(\varepsilon_{\text{new}})$.
+
+\subsection{Primary Deconfounded Sweep: Fixed $\varepsilon_{\text{new}} = 0.15$, Varying $\varepsilon_{\text{old}} \in \{0.05, 0.15, 0.30\}$ ($10$ Seeds)}
+
+Table~\ref{tab:part1a} reports the primary deconfounded sweep (\texttt{Part 1A} in \code{paperD_audit_revised_log.json}, $n = 10$ independent seeds per $\varepsilon_{\text{old}}$, $\mathrm{df} = 9, t_{0.975,9} = 2.2622$). Here \texttt{Shrink} scales $(w_2, b_2) \leftarrow 0.05\,(w_2, b_2)$, \texttt{HeadReInit} initializes $w_2 \sim \mathcal{U}(-1/\sqrt{256}, 1/\sqrt{256})$ with $b_2 = 0$, interaction gains are $\mathrm{Inter}_{\text{Reset}} = \Delta_{\text{Reset}} - \Delta_{\text{Full}}$ and $\mathrm{Inter}_{\text{Shrink}} = \Delta_{\text{Shrink}} - \Delta_{\text{Full}}$, and per-seed shrinkage recovery ratio is $R_{\text{rec}} = \mathrm{Inter}_{\text{Shrink}} / \mathrm{Inter}_{\text{Reset}} \times 100\%$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Deconfounded Source-Noise Sweep at Fixed Target Noise $\varepsilon_{\text{new}} = 0.15$ ($n = 10$ Seeds, Mean $\pm$ $95\%$ Student-$t$ CI).}
+  \label{tab:part1a}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    $\varepsilon_{\text{old}}$ ($\varepsilon_{\text{new}}=0.15$) & Theory $a(\varepsilon_{\text{old}})$ & Obs \texttt{CP4} $\mathbb{E}\lvert z\rvert$ & Source Excess KL (\texttt{CP2} $\to$ \texttt{CP4}) & \texttt{CP4} Init KL \texttt{Conflicting} (Obs vs.\ Theory) & \texttt{CP4} Init KL \texttt{Partial-Orth} (Obs vs.\ Theory) & $\Delta_{\text{Full}}$ (\texttt{Conflicting} / \texttt{Partial-Orth}) & Shrink Recovery $R_{\text{rec}}$ (\texttt{Conflicting} / \texttt{Partial-Orth}) \\
+    \midrule
+    $\mathbf{0.05}$ & $2.9444$ & $2.9533 \pm 0.0173$ & $0.2902 \to 0.00182$ & $2.1402 \pm 0.0139$ vs.\ $2.1314$ ($0.42\%$) & $1.1060 \pm 0.0083$ vs.\ $1.1008$ ($0.47\%$) & $-0.3990 \pm 0.0157$ / $-0.1972 \pm 0.0059$ & $97.10\% \pm 0.32\%$ / $92.81\% \pm 2.35\%$ \\
+    $\mathbf{0.15}$ & $1.7346$ & $1.7352 \pm 0.0147$ & $0.1485 \to 0.00236$ & $1.2170 \pm 0.0104$ vs.\ $1.2142$ ($0.23\%$) & $0.6098 \pm 0.0052$ vs.\ $0.6071$ ($0.44\%$) & $-0.1548 \pm 0.0122$ / $-0.0854 \pm 0.0051$ & $95.58\% \pm 0.45\%$ / $85.99\% \pm 3.78\%$ \\
+    $\mathbf{0.30}$ & $0.8473$ & $0.8352 \pm 0.0078$ & $0.0305 \to 0.00243$ & $0.6499 \pm 0.0044$ vs.\ $0.6542$ ($0.65\%$) & $0.3583 \pm 0.0018$ vs.\ $0.3576$ ($0.20\%$) & $-0.0187 \pm 0.0059$ / $-0.0220 \pm 0.0056$ & $87.59\% \pm 3.14\%$ / $84.18\% \pm 12.31\%$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\emph{Reference matched-noise sweep \texttt{Part 1B}} ($\varepsilon_{\text{old}} = \varepsilon_{\text{new}} \in \{0.05, 0.15, 0.30\}$, $n = 5$ seeds, $\mathrm{df} = 4$): \texttt{Conflicting} $\Delta_{\text{Full}}$ is $-0.4385 \pm 0.0268$, $-0.1545 \pm 0.0268$, $-0.0265 \pm 0.0071$; \texttt{Partial-Orth} $\Delta_{\text{Full}}$ is $-0.2196 \pm 0.0302$, $-0.0765 \pm 0.0163$, $-0.0160 \pm 0.0035$.
+
+Three empirical conclusions follow within the tested parity setting from Table~\ref{tab:part1a}:
+\begin{enumerate}
+  \item \textbf{Transfer Resistance Despite Improved Source-Task Probabilistic Fit:} From \texttt{CP2} to \texttt{CP4}, source-task population excess log loss decreases by $12\times\text{--}159\times$ to $0.00182\text{--}0.00243$ (a close finite-step approach to the Bayes conditional predictor, rather than exact zero divergence), and mean $|z|$ approaches $a(\varepsilon_{\text{old}})$ closely. Across all six \texttt{(eps\_old, task)} conditions, observed \texttt{CP4} initial population excess log loss agrees with $\mathrm{KL}_{\text{init}}(\varepsilon_{\text{old}}, 0.15, \gamma)$ within $0.20\%\text{--}0.65\%$. This demonstrates within the tested parity setting that degradation of source-task accuracy or probabilistic fit is \textbf{not} a necessary condition for warm-start transfer resistance (\textbf{Calibration--Adaptability Trade-Off}).
+  \item \textbf{Deconfounded Magnification Across Source Noise Rates (and Its Observational Scope):} With the downstream task held fixed at $\varepsilon_{\text{new}} = 0.15$, lowering source label noise from $\varepsilon_{\text{old}} = 0.30$ to $\varepsilon_{\text{old}} = 0.05$ increases warm-start negative transfer $-\Delta_{\text{Full}}$ by $\mathbf{21.4\times}$ ($21.36\times$, from $0.0187$ to $0.3990$) on \texttt{Conflicting} and by $\mathbf{9.0\times}$ ($8.98\times$, from $0.0220$ to $0.1972$) on \texttt{Partial-Orth}. Because varying $\varepsilon_{\text{old}}$ also alters the source optimization trajectory and hidden features (probe feature rank $R_\Phi$ at \texttt{CP4} is $18.89 \pm 0.44$ at $\varepsilon_{\text{old}} = 0.05$, $21.18 \pm 0.56$ at $\varepsilon_{\text{old}} = 0.15$, and $24.54 \pm 0.45$ at $\varepsilon_{\text{old}} = 0.30$), this magnification across $\varepsilon_{\text{old}}$ is an observational regime comparison rather than a single-variable causal intervention on logit scale alone; within-checkpoint isolation is provided by the readout interventions of Section~\ref{sec:part2}.
+  \item \textbf{Observed Range of Shrinkage Recovery ($84\%\text{--}97\%$):} Direction-preserving \texttt{Shrink} ($c = 0.05$) recovers between $\mathbf{84.18\%}$ (\texttt{Partial-Orth} at $\varepsilon_{\text{old}} = 0.30$, $95\%$ CI $[71.88\%, 96.49\%]$) and $\mathbf{97.10\%}$ (\texttt{Conflicting} at $\varepsilon_{\text{old}} = 0.05$, $95\%$ CI $[96.78\%, 97.42\%]$) of the \texttt{HeadReInit} interaction gain ($85.99\%$, $95\%$ CI $[82.21\%, 89.77\%]$ on \texttt{Partial-Orth} at $\varepsilon_{\text{old}} = 0.15$).
+\end{enumerate}
+
+\section{$2 \times 2$ Fixed-NTK Explicit Euler Decomposition and Readout Interventions (Part 2)}
+\label{sec:part2}
+
+\subsection{Explicit Euler Integration on the 256-Point Probe Set and Step-Size Sensitivity}
+
+At a fixed checkpoint \texttt{CP4}, scaling $(w_2, b_2) \to c(w_2, b_2)$ ($c = 0.05$) simultaneously scales initial logits $z_0 \to c z_0$ and scales the first-layer body NTK $K_{\text{body}}(c w_2) = c^2 K_{\text{body}}(w_2)$ while leaving $K_{\text{head}} = \Phi \Phi^\top + 1$ unchanged. To separate these two factors within a frozen-NTK linearized model, we extract $(z_0, K_{\text{head}}, K_{\text{body}})$ at \texttt{CP4} ($\varepsilon = 0.15$, $n = 5$ seeds, $\mathrm{df} = 4, t_{0.975,4} = 2.7764$) on the fixed 256-point probe subset \texttt{X\_PROBE} and integrate $\frac{dz}{dt} = -K\bigl(\sigma(z) - q_{\text{probe}}\bigr)$ via \textbf{explicit Euler numerical integration} with step size $\Delta t = 0.8 / \lambda_{\max}(K_{\text{head}} + K_{\text{body}})$ for $N_{\text{steps}} = 200$ steps, recording discrete mean excess loss across steps $0, \dots, 200$ for the four combinations:
+\begin{itemize}
+  \item $A$ (\texttt{Orig}): $(z_0,\; K_{\text{head}} + K_{\text{body}})$;
+  \item $B$ (\texttt{PureMargin}): $(c z_0,\; K_{\text{head}} + K_{\text{body}})$;
+  \item $C$ (\texttt{PureKernel}): $(z_0,\; K_{\text{head}} + c^2 K_{\text{body}})$;
+  \item $D$ (\texttt{BothShrink}): $(c z_0,\; K_{\text{head}} + c^2 K_{\text{body}})$.
+\end{itemize}
+
+\paragraph{Step-size halving check ($\Delta t$ vs.\ $\Delta t / 2$).}
+Re-integrating over the same horizon $T = 200\,\Delta t$ with halved step size $\Delta t / 2$ ($400$ steps) yields a maximum absolute difference across $A, B, C, D$ and all $5$ seeds of $0.000169$ ($\mathbf{0.0484\%}$ maximum relative difference; $0.000527$ on the matched 201-point subgrid) for \texttt{Conflicting}, and $0.000060$ ($\mathbf{0.0178\%}$ maximum relative difference; $0.000182$ on the matched subgrid) for \texttt{Partial-Orth}. The observed sensitivity to step-size halving was small relative to the factorial effect sizes.
+
+\subsection{Exact Three-Term Factorial Identity $A - D = M + K + I$}
+
+For every seed, total discrete-mean-excess-loss reduction $A - D$ decomposes identically into three additive components:
+\[
+  A - D = M + K + I, \qquad M := A - B, \qquad K := A - C, \qquad I := (A - D) - M - K = B + C - A - D,
+\]
+where $M$ is the pure initial-margin reduction effect at full kernel, $K$ is the pure body-kernel shrinkage effect at unshrunk initial logits, and $I$ is the nonlinear $2 \times 2$ interaction.
+
+\begin{table}[htbp]
+  \centering
+  \caption{$2 \times 2$ Fixed-NTK Explicit Euler Decomposition on 256-Point Probe Set ($\varepsilon = 0.15$ at \texttt{CP4}, $n = 5$ Seeds, Mean $\pm$ $95\%$ Student-$t$ CI).}
+  \label{tab:part2}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Quantity (Discrete Mean Excess Loss)} & \textbf{\texttt{Conflicting} (Mean $\pm$ $95\%$ $t$-CI)} & \textbf{\texttt{Conflicting} $95\%$ Interval} & \textbf{\texttt{Partial-Orth} (Mean $\pm$ $95\%$ $t$-CI)} & \textbf{\texttt{Partial-Orth} $95\%$ Interval} \\
+    \midrule
+    $A$: \texttt{Orig} $(z_0, K_{\text{full}})$       & $0.38189 \pm 0.02246$ & $[0.35943, 0.40435]$ & $0.35329 \pm 0.01027$ & $[0.34302, 0.36357]$ \\
+    $B$: \texttt{PureMargin} $(c z_0, K_{\text{full}})$ & $0.09875 \pm 0.00448$ & $[0.09427, 0.10323]$ & $0.22666 \pm 0.00235$ & $[0.22430, 0.22901]$ \\
+    $C$: \texttt{PureKernel} $(z_0, K_c)$              & $0.46217 \pm 0.02240$ & $[0.43977, 0.48457]$ & $0.40338 \pm 0.00946$ & $[0.39392, 0.41285]$ \\
+    $D$: \texttt{BothShrink} $(c z_0, K_c)$            & $0.11895 \pm 0.00420$ & $[0.11475, 0.12315]$ & $0.24932 \pm 0.00159$ & $[0.24773, 0.25091]$ \\
+    \midrule
+    \textbf{Total Gain} $A - D$                        & $+0.26294 \pm 0.01833$ & $[+0.24462, +0.28127]$ & $+0.10397 \pm 0.00899$ & $[+0.09498, +0.11296]$ \\
+    \textbf{Pure Margin Effect} $M = A - B$            & $\mathbf{+0.28314 \pm 0.01801}$ & $[+0.26513, +0.30115]$ & $\mathbf{+0.12663 \pm 0.00861}$ & $[+0.11802, +0.13524]$ \\
+    \textbf{Pure Kernel Effect} $K = A - C$            & $\mathbf{-0.08028 \pm 0.00381}$ & $[-0.08409, -0.07646]$ & $\mathbf{-0.05009 \pm 0.00386}$ & $[-0.05395, -0.04623]$ \\
+    \textbf{Nonlinear Interaction} $I = B + C - A - D$ & $\mathbf{+0.06008 \pm 0.00301}$ & $[+0.05707, +0.06309]$ & $\mathbf{+0.02743 \pm 0.00201}$ & $[+0.02542, +0.02944]$ \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+Table~\ref{tab:part2} explains algebraically why $M / (A - D)$ exceeds $100\%$ ($107.71\% \pm 0.80\%$ on \texttt{Conflicting}, $121.92\% \pm 3.49\%$ on \texttt{Partial-Orth}): $M > 0$, $K < 0$, and $I > 0$ carry opposing signs. \textbf{Within this $2 \times 2$ frozen-NTK factorial model, initial logit-margin shrinkage ($M > 0$) is the dominant source of transfer improvement, whereas attenuating $K_{\text{body}}$ alone ($K < 0$) degrades adaptation speed, partially offset by a positive interaction ($I > 0$) when both are shrunk together.}
+
+\subsection{\texttt{NormMatchedRand} Diagnostic and Six-Intervention Context}
+
+Direct evaluation at \texttt{CP4} ($\varepsilon = 0.15$, $n = 5$ seeds, $95\%$ $t$-CI) clarifies why \texttt{NormMatchedRand} (replacing $w_2$ by a random vector of identical norm $\|w_2\|_2$ and setting $b_2 = 0$) avoids warm-start stalling:
+\begin{itemize}
+  \item \texttt{Original}: initial population $\mathbb{E}|z| = 1.7205 \pm 0.0135$, probe $\mathrm{Tr}(K_{\text{body}}) = 6243.9 \pm 434.6$;
+  \item \texttt{Shrink} ($c = 0.05$): initial $\mathbb{E}|z| = 0.0860 \pm 0.0007$, probe $\mathrm{Tr}(K_{\text{body}}) = 15.6 \pm 1.1$ ($0.25\%$ of \texttt{Original});
+  \item \texttt{NormMatchedRand}: initial $\mathbb{E}|z| = 0.7652 \pm 0.1983$, probe $\mathrm{Tr}(K_{\text{body}}) = 6970.7 \pm 502.2$ ($111.6\%$ of \texttt{Original}).
+\end{itemize}
+
+Breaking coherent alignment between $w_2$ and the consolidated source feature direction reduces initial $|z|$ by more than half while preserving full body-kernel trace (consistent with the supporting 10-seed log \code{paperD_validationD2_log.json}, where at \texttt{CP4} \texttt{Partial-Orth} mean excess loss is $0.2382$ for \texttt{Original}, $0.1502$ for \texttt{Shrink}, $0.1490$ for \texttt{NormMatchedRand}, $0.1513$ for \texttt{ZeroHead}, and $0.1405$ for \texttt{HeadReInit}; note that stored CIs in that earlier 10-seed file used $1.96 \cdot \mathrm{SE}$ rather than $t_{0.975,9} = 2.2622 \cdot \mathrm{SE}$).
+
+\section{25-Seed Evaluation of Task-Dependent Feature Adaptation ($\Delta\mathrm{FAB}$, Part 3)}
+\label{sec:part3}
+
+\subsection{Operational Definition of $\mathrm{FAB}$ and $\Delta\mathrm{FAB}$}
+
+To measure how post-saturation consolidation (\texttt{CP2} $\to$ \texttt{CP4} at $\varepsilon = 0.15$) alters hidden-layer adaptability \emph{after} removing warm-start readout logits, we compare two matched head-reset protocols initialized with identical readout parameters on each seed (\code{val_d2_plus_audit_revised.py}):
+\begin{itemize}
+  \item \textbf{\texttt{FrozenReset}:} Reinitialize readout weights $w_2 \sim \mathcal{U}(-1/\sqrt{256}, 1/\sqrt{256})$ and set readout bias $b_2 = 0$ (zero initialization), freeze first-layer parameters $(W_1, b_1)$, and train only $(w_2, b_2)$ with Adam ($\mathrm{lr} = 4 \times 10^{-3}$) for $100$ steps.
+  \item \textbf{\texttt{FullReset} (\texttt{HeadReInit}):} Apply the identical initialization $w_2 \sim \mathcal{U}(-1/\sqrt{256}, 1/\sqrt{256})$ and $b_2 = 0$, and train all parameters $(W_1, b_1, w_2, b_2)$ with Adam ($\mathrm{lr} = 4 \times 10^{-3}$) for $100$ steps.
+\end{itemize}
+
+We define the operational finite-horizon \textbf{Feature Adaptation Benefit} at checkpoint $\mathrm{CP} \in \{\mathrm{CP2}, \mathrm{CP4}\}$ and its consolidation shift as
+\[
+  \mathrm{FAB}(\mathrm{CP}) := \overline{\mathrm{KL}}_{0:100}(\mathrm{CP}, \mathrm{FrozenReset}) - \overline{\mathrm{KL}}_{0:100}(\mathrm{CP}, \mathrm{FullReset}), \qquad \Delta\mathrm{FAB} := \mathrm{FAB}(\mathrm{CP4}) - \mathrm{FAB}(\mathrm{CP2}).
+\]
+Because lower $\overline{\mathrm{KL}}_{0:100}$ is better, $\mathrm{FAB}(\mathrm{CP}) > 0$ quantifies how much 100-step excess loss is reduced by allowing first-layer gradient updates relative to linear readout training on frozen features.
+
+\subsection{25-Seed Results, Held-Out-Seed Replication ($20$ New Seeds), and \texttt{FrozenReset} Shifts}
+
+In our initial 5-seed exploratory run (seeds $0\text{--}4$, $\mathrm{df} = 4, t_{\text{crit}} = 2.7764$), \texttt{Disjoint-Orth} yielded $\Delta\mathrm{FAB} = -0.01026 \pm 0.01068$ ($95\%$ Student-$t$ CI $[-0.02093, +0.00042]$, $p = 0.0560$), crossing zero under Student-$t$ intervals. We therefore executed a held-out-seed replication under the identical task protocol across $20$ previously unused random seeds (seeds $5\text{--}24$), providing $n = 25$ independent seeds in total (\texttt{Part 3} in \code{paperD_audit_revised_log.json}). Table~\ref{tab:part3} reports all $25$ seeds, the $20$ previously unused seeds alone, two-sided exact binomial sign tests, and the paired between-task contrast $D_i = \Delta\mathrm{FAB}_i(\text{Partial-Orth}) - \Delta\mathrm{FAB}_i(\text{Disjoint-Orth})$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{25-Seed Evaluation and 20-Held-Out-Seed Replication of $\mathrm{FAB}$ and $\Delta\mathrm{FAB}$ at $\varepsilon = 0.15$ (Two-Sided $95\%$ Student-$t$ CIs).}
+  \label{tab:part3}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Metric / Subset} & \textbf{\texttt{Partial-Orth} ($3$ Shared Bits, $\gamma = 0$)} & \textbf{\texttt{Disjoint-Orth} ($0$ Shared Bits, $\gamma = 0$)} & \textbf{Paired Contrast $D = \text{Partial} - \text{Disjoint}$} \\
+    \midrule
+    \textbf{\texttt{FrozenReset} \texttt{CP2} ($n=25$)} & $0.269510 \pm 0.000520$ & $0.271380 \pm 0.000265$ & --- \\
+    \textbf{\texttt{FrozenReset} \texttt{CP4} ($n=25$)} & $0.270175 \pm 0.000534$ & $0.271943 \pm 0.000324$ & --- \\
+    \textbf{\texttt{FrozenReset} Shift (\texttt{CP4} $-$ \texttt{CP2}, $n=25$)} & $+0.000665 \pm 0.000341$ ($[+0.000324, +0.001006]$, $p = 4.98 \times 10^{-4}$) & $+0.000563 \pm 0.000187$ ($[+0.000376, +0.000750]$, $p = 1.97 \times 10^{-6}$) & --- \\
+    \midrule
+    \textbf{\texttt{FullReset} \texttt{CP2} ($n=25$)} & $0.147658 \pm 0.002754$ & $0.185068 \pm 0.003321$ & --- \\
+    \textbf{\texttt{FullReset} \texttt{CP4} ($n=25$)} & $0.140629 \pm 0.002659$ & $0.193390 \pm 0.004118$ & --- \\
+    \textbf{\texttt{FullReset} Shift (\texttt{CP4} $-$ \texttt{CP2}, $n=25$)} & $\mathbf{-0.007029 \pm 0.001722}$ ($[-0.008752, -0.005307]$, $p = 1.25 \times 10^{-8}$) & $\mathbf{+0.008322 \pm 0.002686}$ ($[+0.005636, +0.011007]$, $p = 1.30 \times 10^{-6}$) & --- \\
+    \midrule
+    \textbf{\texttt{FAB(CP2)} ($n=25$)} & $+0.121851 \pm 0.002407$ & $+0.086312 \pm 0.003239$ & --- \\
+    \textbf{\texttt{FAB(CP4)} ($n=25$)} & $+0.129546 \pm 0.002289$ & $+0.078553 \pm 0.004017$ & --- \\
+    \textbf{$\Delta\mathrm{FAB}$ --- All 25 Seeds ($\mathrm{df}=24, t_{\text{crit}}=2.0639$)} & $\mathbf{+0.00769 \pm 0.00166}$ ($95\%$ CI $[+0.00603, +0.00935]$, $t = +9.565, p = 1.16 \times 10^{-9}$) & $\mathbf{-0.00776 \pm 0.00257}$ ($95\%$ CI $[-0.01033, -0.00519]$, $t = -6.228, p = 1.95 \times 10^{-6}$) & $\mathbf{+0.01545 \pm 0.00308}$ ($95\%$ CI $[+0.01238, +0.01853]$, $t = +10.361, p = 2.45 \times 10^{-10}$) \\
+    \textbf{$\Delta\mathrm{FAB}$ --- 20 Held-Out Seeds ($\mathrm{df}=19, t_{\text{crit}}=2.0930$)} & $\mathbf{+0.00808 \pm 0.00199}$ ($95\%$ CI $[+0.00608, +0.01007]$, $t = +8.490, p = 6.86 \times 10^{-8}$) & $\mathbf{-0.00713 \pm 0.00262}$ ($95\%$ CI $[-0.00976, -0.00451]$, $t = -5.695, p = 1.72 \times 10^{-5}$) & $\mathbf{+0.01521 \pm 0.00345}$ ($95\%$ CI $[+0.01177, +0.01866]$, $t = +9.241, p = 1.85 \times 10^{-8}$) \\
+    \textbf{Exact Two-Sided Sign Test (Pos / Neg)} & $\mathbf{25 / 0}$ ($p = 5.96 \times 10^{-8}$); held-out 20: $20 / 0$ ($p = 1.91 \times 10^{-6}$) & $\mathbf{3 / 22}$ ($p = 1.57 \times 10^{-4}$); held-out 20: $2 / 18$ ($p = 4.02 \times 10^{-4}$) & $\mathbf{25 / 0}$ ($p = 5.96 \times 10^{-8}$); held-out 20: $20 / 0$ ($p = 1.91 \times 10^{-6}$) \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\emph{Note:} Unrounded 6-decimal 25-seed means in \code{paperD_audit_revised_log.json} are $\Delta\mathrm{FAB} = +0.007695 \pm 0.001660$ for \texttt{Partial-Orth}, $-0.007759 \pm 0.002571$ for \texttt{Disjoint-Orth}, and \texttt{FullReset} shift $-0.007029$ (difference of rounded means $-0.007029$, raw difference mean $-0.007030$); probe effective rank $R_\Phi$ across the same 25 seeds contracts from $26.71 \pm 0.31$ at \texttt{CP2} to $21.35 \pm 0.29$ at \texttt{CP4} ($\Delta R_\Phi = -5.36 \pm 0.29$, $95\%$ CI $[-5.65, -5.07]$, $p = 4.04 \times 10^{-23}$).
+
+Two quantitative observations in Table~\ref{tab:part3} clarify the underlying components:
+\begin{enumerate}
+  \item \textbf{Small Non-Zero Degradation in \texttt{FrozenReset}:} Across $25$ seeds, \texttt{FrozenReset} is not strictly flat from \texttt{CP2} to \texttt{CP4}; it exhibits a small excess-loss increase of $+0.000665$ on \texttt{Partial-Orth} and $+0.000563$ on \texttt{Disjoint-Orth} (both $95\%$ CIs exclude $0$, hovering near the zero-logit reference $\log 2 - h(0.15) = 0.270438$).
+  \item \textbf{\texttt{FullReset} Dominates the Opposite-Sign Shift on the Tested Tasks:} The \texttt{FullReset} shifts from \texttt{CP2} to \texttt{CP4}---an improvement of $-0.007029$ on \texttt{Partial-Orth} versus a degradation of $+0.008322$ on \texttt{Disjoint-Orth}---are an order of magnitude larger than the \texttt{FrozenReset} shifts ($10.6\times$ and $14.8\times$) and opposite in sign. Thus, on the tested partially overlapping and disjoint parity tasks, the opposing signs of $\Delta\mathrm{FAB}$ arise primarily from opposite shifts in \texttt{FullReset} adaptation speed when hidden weights are updated. Meanwhile, in absolute magnitude at $\varepsilon = 0.15$, the warm-start readout penalty removed by resetting or shrinking the head ($\mathrm{Inter}_{\text{Reset}} = +0.0935$ on \texttt{Partial-Orth} in Table~\ref{tab:part1a}; $+0.0675$ on \texttt{Disjoint-Orth} in \code{paperD_validationD2_log.json}) remains roughly an order of magnitude larger than these hidden-layer \texttt{FullReset} shifts ($\approx 0.007\text{--}0.008$).
+\end{enumerate}
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+We position our findings relative to four lines of continual-learning, representation-rank, calibration, and linearized-dynamics literature:
+\begin{enumerate}
+  \item \textbf{Warm-Start Readout Resistance, Plasticity Loss, and Head Resetting:} Prior studies of warm-starting and continual learning have analyzed parameter shrink-and-perturb~\cite{AshAdams2020}, primacy bias and periodic layer resets~\cite{Nikishin2022}, optimization and representation mechanisms of plasticity loss~\cite{Lyle2023,Dohare2024,Lyle2024}, and unified learning-dynamics analyses of readout degeneration and partial recovery via readout resetting~\cite{Ren2026}. Complementing Ren et al.~\cite{Ren2026}---rather than contradicting readout-degeneration accounts in settings where source performance or representations deteriorate---our controlled noisy parity experiments show that severe warm-start output-margin transfer resistance also arises while source-task probabilistic fit is actively \textbf{improving} toward the exact Bayes conditional predictor ($a(\varepsilon_{\text{old}}) = \log\frac{1-\varepsilon_{\text{old}}}{\varepsilon_{\text{old}}}$), demonstrating that degraded source-task accuracy or probabilistic fit is not a prerequisite for readout-level transfer barriers.
+  \item \textbf{Effective Rank, Spectral Collapse, and Task-Dependent Feature Adaptation:} Spectral and effective-dimensionality diagnostics based on singular-value entropy~\cite{RoyVetterli2007} have been widely linked to implicit under-parameterization and capacity loss in deep reinforcement and continual learning~\cite{Kumar2021,Dohare2024,Prakash2026}. While we likewise observe consistent contraction of probe hidden-feature effective rank~\cite{RoyVetterli2007} from \texttt{CP2} to \texttt{CP4} ($R_\Phi: 26.71 \to 21.35$, $\Delta R_\Phi = -5.36$) alongside slower \texttt{FullReset} adaptation on the disjoint-support task \texttt{Disjoint-Orth} ($\Delta\mathrm{FAB} = -0.00776$), the \textbf{same} consolidated checkpoints exhibit faster \texttt{FullReset} adaptation on the 3-bit-overlapping task \texttt{Partial-Orth} ($\Delta\mathrm{FAB} = +0.00769$). Thus, scalar effective-rank contraction alone does not uniquely determine the sign of finite-horizon downstream feature adaptation across differing source--target support overlaps.
+  \item \textbf{Probabilistic Calibration vs.\ Margin Growth Under Label Noise:} In overparameterized networks trained on noiseless separable data, cross-entropy minimization drives logit norms to infinity along max-margin directions~\cite{Soudry2018}, frequently producing overconfident miscalibration on finite datasets~\cite{Guo2017}. By contrast, under symmetric population label noise $\varepsilon_{\text{old}} \in (0, 1/2)$, exact conditional probability calibration to $1 - \varepsilon_{\text{old}}$ pins the population BCE minimizer at the finite logit magnitude $a(\varepsilon_{\text{old}})$, yielding our closed-form initial excess-loss barrier $\mathrm{KL}_{\text{init}}(\varepsilon_{\text{old}}, \varepsilon_{\text{new}}, \gamma)$ upon task switch without source miscalibration.
+  \item \textbf{Frozen-NTK Linearized Factorial Decomposition:} Neural Tangent Kernel theory and linearized wide-network dynamics~\cite{Jacot2018,Lee2019} govern local output evolution around a reference parameter state via $\frac{dz}{dt} = -K(\sigma(z) - q)$. We use a fixed-checkpoint $2 \times 2$ frozen-NTK explicit Euler integration strictly as a controlled local diagnostic at \texttt{CP4} to separate initial logit scale ($z_0 \to c z_0$) from quadratic readout-induced body-kernel attenuation ($K_{\text{body}}(c w_2) = c^2 K_{\text{body}}(w_2)$).
+\end{enumerate}
+
+\section{Limitations and Scope Boundaries}
+\label{sec:limitations}
+
+\begin{enumerate}
+  \item \textbf{Operational Finite-Horizon Nature of $\mathrm{FAB}$ and $\Delta\mathrm{FAB}$:} $\mathrm{FAB}$ and $\Delta\mathrm{FAB}$ are operational finite-budget metrics specific to two-layer width-256 ReLU \texttt{ParityMLP}, fresh Adam optimization ($\mathrm{lr} = 4 \times 10^{-3}$, batch size $1{,}024$, $100$ steps), uniform readout weight reinitialization $\mathcal{U}(-1/\sqrt{256}, 1/\sqrt{256})$ with zero bias $b_2 = 0$, and first-layer freezing.
+  \item \textbf{Operational Definition of \texttt{CP2} and Scope of Saved Checkpoint Fields:} \texttt{CP2} is defined operationally by a discrete 10-step threshold rule (\texttt{old\_acc >= (1 - eps\_old) - 0.01}) rather than true gradient stationarity. While \texttt{train\_old\_task\_checkpoints} verifies this accuracy threshold at runtime, the flattened \texttt{per\_seed\_raw\_records} table saved in \code{paperD_audit_revised_log.json} archives \texttt{cp\_step}, \texttt{old\_kl}, \texttt{mean\_abs\_logit}, and \texttt{R\_Phi} at \texttt{CP2}/\texttt{CP4} without persisting the scalar \texttt{old\_acc} column in each transfer row (supporting \texttt{old\_acc} summaries at $\varepsilon = 0.15$ appear in \code{paperD_validationD2_log.json}: \texttt{84.95\%} at \texttt{CP2}, \texttt{85.00\%} at \texttt{CP4}).
+  \item \textbf{Non-Equivalence Between $R_\Phi$ Contraction and Causal Plasticity Loss:} Here $R_\Phi$ measures the exponential Shannon entropy of squared singular values of the column-centered $256 \times 256$ probe activation matrix. Because identical checkpoints with $\Delta R_\Phi = -5.36$ yield $\Delta\mathrm{FAB} > 0$ on \texttt{Partial-Orth} and $\Delta\mathrm{FAB} < 0$ on \texttt{Disjoint-Orth}, scalar effective-rank contraction alone does not determine the sign of downstream adaptation change, and a direct causal link between $\Delta R_\Phi < 0$ and the \texttt{Disjoint-Orth} slowdown remains unestablished.
+  \item \textbf{Observational $\varepsilon_{\text{old}}$ Sweep vs.\ Frozen-NTK Linearization:} Varying $\varepsilon_{\text{old}}$ at fixed $\varepsilon_{\text{new}} = 0.15$ eliminates target-noise confounding but modifies hidden representations alongside output logits. Conversely, the $2 \times 2$ explicit Euler factorial decomposition isolates $z_0$ versus $K_{\text{body}}$ at fixed \texttt{CP4}, but only within a frozen-NTK 256-probe gradient-flow approximation rather than full stochastic Adam training.
+  \item \textbf{Tested Task Scope:} Our experiments test two specific $L^2$-orthogonal degree-4 parity targets (\texttt{Partial-Orth} with $3$ shared bits and \texttt{Disjoint-Orth} with $0$ shared bits) plus sign-inverted \texttt{Conflicting} on 12-bit inputs ($4{,}096$ states); generalization across arbitrary variable-overlap ratios, deeper architectures, or natural datasets is not established here.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\begin{enumerate}
+  \item \textbf{Analytically Established Results:} For a Bayes-optimal source predictor with noise rate $\varepsilon_{\text{old}} \in (0, 1/2)$ and logit magnitude $a = \log\frac{1-\varepsilon_{\text{old}}}{\varepsilon_{\text{old}}}$ evaluated on a target task with noise rate $\varepsilon_{\text{new}} \in (0, 1/2)$ and clean correlation $\gamma \in [-1, 1]$, we derived the exact initial population excess log loss $\mathrm{KL}_{\text{init}} = \frac{1+\gamma}{2} D_{\text{same}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}) + \frac{1-\gamma}{2} D_{\text{flip}}(\varepsilon_{\text{new}} \parallel \varepsilon_{\text{old}}) = \log(2\cosh(a/2)) - \frac{(1-2\varepsilon_{\text{new}})\gamma a}{2} - h(\varepsilon_{\text{new}})$, together with the exact per-seed $2 \times 2$ factorial decomposition $A - D = M + K + I$ and fixed-direction body-kernel scaling $K_{\text{body}}(c w_2) = c^2 K_{\text{body}}(w_2)$.
+  \item \textbf{Empirically Observed and Verified Results:} Within the 4,096-state exact-population 12-bit parity benchmark, deconfounded sweeps at fixed $\varepsilon_{\text{new}} = 0.15$ ($10$ seeds) demonstrated that post-saturation training (\texttt{CP2} $\to$ \texttt{CP4}) reduces source population excess log loss to $0.00182\text{--}0.00243$, matches $\mathrm{KL}_{\text{init}}$ within $< 0.7\%$ at task switch, increases warm-start negative transfer by $21.4\times$ (\texttt{Conflicting}) and $9.0\times$ (\texttt{Partial-Orth}) as $\varepsilon_{\text{old}}$ decreases from $0.30$ to $0.05$, and yields $84.2\%\text{--}97.1\%$ recovery under \texttt{Shrink} ($c = 0.05$). In the 256-probe frozen-NTK explicit Euler model (halving sensitivity $< 0.05\%$), initial margin reduction ($M > 0$) dominated total gain while pure body-kernel shrinkage ($K < 0$) slowed adaptation. Across $25$ independent seeds at $\varepsilon = 0.15$ (and replicated across the $20$ previously unused held-out seeds alone), we observed opposing shifts in operational Feature Adaptation Benefit on the tested orthogonal parity tasks: $\Delta\mathrm{FAB} = +0.00769 \pm 0.00166$ ($95\%$ CI $[+0.00603, +0.00935]$) on \texttt{Partial-Orth} versus $-0.00776 \pm 0.00257$ ($95\%$ CI $[-0.01033, -0.00519]$) on \texttt{Disjoint-Orth}.
+  \item \textbf{Unestablished Questions:} Isolating logit-norm effects across different $\varepsilon_{\text{old}}$ regimes without co-varying hidden representations during full Adam training, establishing whether $R_\Phi$ contraction causally drives the \texttt{Disjoint-Orth} slowdown, and extending these findings beyond two-layer 12-bit parity tasks to deep architectures and natural data remain open for future study.
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,72 @@
+name: Build Paper PDFs
+
+on:
+  push:
+    paths:
+      - 'papers/**/latex/**'
+      - '.github/workflows/build-pdfs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Paper A PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: paper_a.tex
+          working_directory: papers/paper-a-c3/latex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Build Paper B PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: paper_b.tex
+          working_directory: papers/paper-b-dyadic-response/latex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Build Paper C PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: paper_c.tex
+          working_directory: papers/paper-c-neural-learnability/latex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Build Paper D PDF
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: paper_d.tex
+          working_directory: papers/paper-d-output-rigidity/latex
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Verify compiled PDFs exist and have no unresolved references
+        run: |
+          set -euo pipefail
+          for pair in \
+            "papers/paper-a-c3/latex/paper_a" \
+            "papers/paper-b-dyadic-response/latex/paper_b" \
+            "papers/paper-c-neural-learnability/latex/paper_c" \
+            "papers/paper-d-output-rigidity/latex/paper_d"; do
+            test -s "${pair}.pdf"
+            if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined (references|citations)" "${pair}.log"; then
+              echo "ERROR: Unresolved reference or citation in ${pair}.log"
+              exit 1
+            fi
+          done
+
+      - name: Upload compiled paper PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-papers-pdf
+          path: |
+            papers/paper-a-c3/latex/paper_a.pdf
+            papers/paper-b-dyadic-response/latex/paper_b.pdf
+            papers/paper-c-neural-learnability/latex/paper_c.pdf
+            papers/paper-d-output-rigidity/latex/paper_d.pdf
+          if-no-files-found: error

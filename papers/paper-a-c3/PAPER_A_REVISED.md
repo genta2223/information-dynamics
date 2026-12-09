@@ -1,0 +1,206 @@
+# Exact Carry-Independent $C_3$ Quotient Dynamics in Involutive ARX Constructions: Linear Skeletons, Nonlinear Differential Invariants, and Marginal Energy Floors
+
+**Status:** Audit-Revised Manuscript (`PAPER_A_REVISED.md`)  
+**Evidence Artifacts:** `results/raw/paperA_validationA_log.json`, `experiments/original_extracted/val_a_c3.py`, `verification/verify_c3.py`
+
+---
+
+## Abstract
+
+We analyze a generalized family of two-word $w$-bit ARX-like round functions of the form
+$$x^{(r+1)} = \bigl(P(x^{(r)}) + y^{(r)} \bmod 2^w\bigr) \oplus rk^{(r)}, \qquad y^{(r+1)} = Q(y^{(r)}) \oplus x^{(r+1)},$$
+where $P, Q \in \mathrm{GL}(w, \mathbb{F}_2)$ are invertible $\mathbb{F}_2$-linear operators on $w$-bit words. We establish two exact, word-length-independent algebraic results—one characterizing the global XOR-linearized skeleton and one surviving full nonlinear modular carries in a two-bit quotient under arbitrary common round-varying keys—and compare them against empirical marginal-distribution relaxation and Dynamic Mode Decomposition (DMD) diagnostics.
+
+First (Theorem 1), the global XOR-linearized update matrix $B(P,Q) \in \mathrm{GL}(2w, \mathbb{F}_2)$ satisfies the $\mathbb{F}_4$-polynomial identity $B(P,Q)^2 + B(P,Q) + I_{2w} = 0$ over $\mathbb{F}_2$ if and only if $P = Q$ and $P^2 = I_w$. Second (Theorem 2), when $P = Q$ is a bit-permutation involution ($P^2 = I_w$) with $a = P(0)$, the two-bit differential quotient state $(u_r, v_r) = (\Delta y^{(r)}_0,\, \Delta x^{(r)}_a \oplus \Delta y^{(r)}_a)$ evolves deterministically via $(u_{r+1}, v_{r+1}) = (u_r \oplus v_r, u_r) \pmod 2$ with probability $1$ across all input pairs and any common round-varying key schedule $\{rk^{(r)}\}_{r \ge 0}$, strictly canceling every nonlinear carry entering bit $a$.
+
+Empirical Monte Carlo tests on 8-bit nonlinear ARX variants ($w = 8$, $N = 200{,}000$, initial difference $\Delta x^{(0)} = \texttt{0x01}, \Delta y^{(0)} = \texttt{0x00}$, measuring the two-word sum of squared $L^2$ marginal deviation energies $E_{\text{total}}(R) = E_X(R) + E_Y(R)$) together with independent randomized quotient checks ($589{,}824$ state-round transitions under independent random per-round keys) confirm exact probability-$1$ quotient behavior and separate the four involutive variants into two distinct regimes predicted by Theorem 2:
+1. **Invariant-subspace regime (`Bit-Reverse`, `Nibble-Swap`, `Rand-Invol`, where $a \neq 0$ and $(u_0, v_0) = (0, 0)$):** All three remain locked in $(u_r, v_r) = (0, 0)$, exhibit strong lag-3 direction autocorrelation ($C_3 \in [+0.860, +0.919]$, normalized DMD mode $|\lambda_{C_3}| \in [0.805, 0.902]$ with phase near $\pm 120^\circ$), and converge to the marginal energy plateau $E_{\text{total}}(12) \in [3.915 \times 10^{-3}, 4.072 \times 10^{-3}] \approx 2^{-8} = 3.90625 \times 10^{-3}$ ($E_X \to 0$, $E_Y \to 2^{-8}$).
+2. **Nonzero quotient-cycle regime (`Identity`, where $a = 0$ and $(u_0, v_0) = (0, 1)$):** $(u_r, v_r)$ cycles through $(0,1) \to (1,0) \to (1,1)$ with exact period $3$, yielding $C_3 = +0.605$, normalized DMD $|\lambda_{C_3}| = 0.733$ ($+115.61^\circ$), and a persistent period-3 oscillation in $E_{\text{total}}(R)$ alternating between $\approx 2 \cdot 2^{-8} \approx 7.89 \times 10^{-3}$ (at $R = 12, 13, 15$) and $\approx 4 \cdot 2^{-8} \approx 1.56 \times 10^{-2}$ (at $R = 11, 14$).
+
+In contrast, breaking either $P = Q$ (`Mixed`, $P \neq Q$) or $P^2 = I_w$ (`Same rot2`, `Std ARX`) collapses $C_3$ to $[-0.020, +0.072]$ and drives $E_{\text{total}}(12)$ down to the finite-sample Monte Carlo floor ($\approx 9.56 \times 10^{-6}$ to $1.01 \times 10^{-5}$).
+
+---
+
+## 1. Introduction
+
+Addition–Rotation–XOR (ARX) constructions (such as SPECK and ChaCha; `[TODO: 文献原本照合後に書誌情報を追記]`) achieve confusion and diffusion by interleaving modular addition modulo $2^w$ with asymmetric, non-involutive cyclic bit rotations and bitwise XOR. A natural structural question is what algebraic and statistical degeneracies arise if the linear bit-mixing operators $P, Q \in \mathrm{GL}(w, \mathbb{F}_2)$ are chosen symmetrically and involutively ($P = Q$ and $P^2 = I_w$).
+
+To maintain strict mathematical precision, we separate our exact algebraic statements from our empirical spectral diagnostics across three levels:
+1. **Global XOR-linearized skeleton (Theorem 1):** Replacing modular addition with bitwise XOR yields a linear map $B(P,Q)$ on $\mathbb{F}_2^{2w}$. Theorem 1 proves that $B(P,Q)^2 + B(P,Q) + I_{2w} = 0$ over $\mathbb{F}_2$ if and only if $P = Q$ and $P^2 = I_w$. Note that $B^3 = I_{2w}$ alone is a weaker condition (as $B^3 = I_{2w}$ permits nonzero fixed points whereas $B^2 + B + I_{2w} = 0$ makes $\mathbb{F}_2^{2w}$ a free $\mathbb{F}_4$-module with no nonzero fixed points).
+2. **Exact nonlinear 2-bit quotient dynamics (Theorem 2):** Reintroducing full nonlinear modular addition modulo $2^w$ destroys global period-3 invertibility on $\mathbb{F}_2^{2w}$, because carries propagate nonlinearly toward higher bit indices. Nevertheless, when $P = Q$ is a bit-permutation involution ($P^2 = I_w$) mapping bit $0$ to $a = P(0)$, a specific 2-bit projection $(u_r, v_r)$ of the full two-word XOR difference $(\Delta x^{(r)}, \Delta y^{(r)})$ cancels all nonlinear carries identically and follows an exact $\mathbb{F}_4$ period-3 linear recurrence under any common round-varying key schedule.
+3. **Empirical marginal relaxation and DMD diagnostics (Section 4):** Beyond the 2-bit quotient, the remaining $2w - 2$ differential coordinates experience nonlinear carry mixing. We measure the sum of word-marginal $L^2$ deviation energies $E_{\text{total}}(R) = E_X(R) + E_Y(R)$ alongside lag-$k$ direction autocorrelations $C_k$ and rank-4 Dynamic Mode Decomposition (DMD) eigenvalues to test how strongly the exact algebraic degeneracy shapes observable marginal distributions.
+
+### Table 1: Structural Comparison of Theorem 1, Theorem 2, and Empirical Diagnostics
+
+| Aspect | Theorem 1 (Linearized Skeleton) | Theorem 2 (Nonlinear Quotient) | Empirical Validation A (`val_a_c3.py`) |
+| :--- | :--- | :--- | :--- |
+| **Dynamical System** | XOR-linearized update $B(P,Q)$ on $\mathbb{F}_2^{2w}$ | Full nonlinear ARX ($\bmod\, 2^w$) projected to $(u_r, v_r) \in \mathbb{F}_2^2$ | Full nonlinear 8-bit ARX marginal histograms $(p_X, p_Y) \in \mathbb{R}^{512}$ |
+| **Operator Hypothesis** | $P, Q \in \mathrm{GL}(w, \mathbb{F}_2)$ | Bit-permutation involution $P = Q$, $P^2 = I_w$, $a = P(0)$ | 7 bit-permutation pairs ($w = 8$): 4 involutive, 3 non-involutive / $P \neq Q$ |
+| **Exact Algebraic Law** | $B(P,Q)^2 + B(P,Q) + I_{2w} = 0 \iff P = Q \land P^2 = I_w$ | $(u_{r+1}, v_{r+1}) = (u_r \oplus v_r, u_r) \bmod 2$ with probability $1$ | Exact marginal lower bounds on $E_X(r), E_Y(r)$; empirical $C_3$ & DMD modes |
+| **Modular Carries** | Absent (replaced by XOR) | Fully present in state; strictly canceled in $(u_r, v_r)$ | Fully present across all 8 bits |
+| **Key Condition** | Constant affine key $c \in \mathbb{F}_2^{2w}$ preserves $F^3(v) = v$ | Any common round-varying key sequence $\{rk^{(r)}\}_{r \ge 0}$ | Deterministic per-sample schedule `varying`, plus `zero` and `const` controls |
+
+---
+
+## 2. Theorem 1: Necessary and Sufficient Classification of $\mathbb{F}_4$-Structured Linearizations
+
+Consider the two-word XOR-linearized update on $\mathbb{F}_2^w \oplus \mathbb{F}_2^w \cong \mathbb{F}_2^{2w}$ obtained by replacing modular addition with XOR and setting round keys to zero:
+$$x' = P x + y, \qquad y' = Q y + x' = P x + (Q + I_w) y \pmod 2,$$
+represented in block matrix form over $\mathbb{F}_2$ by
+$$B(P, Q) = \begin{pmatrix} P & I_w \\ P & Q + I_w \end{pmatrix} \in \mathrm{GL}(2w, \mathbb{F}_2).$$
+(Invertibility holds for all $P, Q \in \mathrm{GL}(w, \mathbb{F}_2)$ because subtracting the first block row from the second leaves upper-left $P$ and lower-right $Q$, so $\det B(P,Q) = \det(P)\det(Q) = 1 \in \mathbb{F}_2$.)
+
+### Theorem 1
+*Let $P, Q \in \mathrm{GL}(w, \mathbb{F}_2)$. Then*
+$$B(P, Q)^2 + B(P, Q) + I_{2w} = 0 \quad \text{over } \mathbb{F}_2$$
+*if and only if $P = Q$ and $P^2 = I_w$.*
+
+**Proof.** Over characteristic $2$, addition and subtraction coincide and $(Q + I_w)^2 = Q^2 + I_w$. Direct block multiplication gives
+$$B(P,Q)^2 = \begin{pmatrix} P^2 + P & P + Q + I_w \\ P^2 + QP + P & P + (Q + I_w)^2 \end{pmatrix} = \begin{pmatrix} P^2 + P & P + Q + I_w \\ P^2 + QP + P & P + Q^2 + I_w \end{pmatrix}.$$
+Adding $B(P,Q) + I_{2w} = \begin{pmatrix} P + I_w & I_w \\ P & Q \end{pmatrix}$ modulo $2$ yields
+$$B(P,Q)^2 + B(P,Q) + I_{2w} = \begin{pmatrix} P^2 + I_w & P + Q \\ P^2 + QP & P + Q^2 + Q + I_w \end{pmatrix} \pmod 2.$$
+If $B(P,Q)^2 + B(P,Q) + I_{2w} = 0$, vanishing of the upper-right block forces $P + Q = 0$, i.e., $P = Q$, and vanishing of the upper-left block forces $P^2 + I_w = 0$, i.e., $P^2 = I_w$. Conversely, substituting $Q = P$ and $P^2 = I_w$ annihilates the lower-left block ($P^2 + P^2 = 0$) and the lower-right block ($P + I_w + P + I_w = 0$) identically. $\blacksquare$
+
+### Corollaries of Theorem 1
+* **Corollary 1.1 ($\mathbb{F}_4^w$-Module Orbit Partition):** Because $t^2 + t + 1$ is irreducible over $\mathbb{F}_2$, the subalgebra $\mathbb{F}_2[B(P,P)] \subset \mathrm{End}_{\mathbb{F}_2}(\mathbb{F}_2^{2w})$ is isomorphic to $\mathbb{F}_4$ whenever $P^2 = I_w$. Consequently, $B(P,P)^3 = I_{2w}$, $B(P,P)$ has no nonzero fixed points ($\ker(B + I_{2w}) = \{0\}$ since $(B + I_{2w})^2 = B^2 + I_{2w} = B$ is invertible), and the $2^{2w} - 1$ nonzero states partition into exactly $(2^{2w} - 1)/3$ disjoint orbits of exact period $3$.
+* **Corollary 1.2 (Constant-Key Affine Period-3 Invariance):** Under $P = Q$ and $P^2 = I_w$, for any round-constant affine shift $c \in \mathbb{F}_2^{2w}$, the affine map $F(v) = B(P,P)v + c$ satisfies
+  $$F^3(v) = B^3 v + (B^2 + B + I_{2w})c = v \qquad \text{for all } v \in \mathbb{F}_2^{2w}.$$
+
+---
+
+## 3. Theorem 2: Exact Carry-Independent $C_3$ Quotient Dynamics and Marginal Energy Floors
+
+We now restore full nonlinear modular addition modulo $2^w$. Indexing bits from $0$ (LSB) to $w - 1$ (MSB), let $\pi \colon \{0, \dots, w-1\} \to \{0, \dots, w-1\}$ be an involutive bit permutation ($\pi(\pi(b)) = b$ for all $b$), and let $P \in \mathrm{GL}(w, \mathbb{F}_2)$ be the induced word permutation $(P(z))_{\pi(b)} = z_b$, so that $(P(z))_b = z_{\pi(b)}$ and $P^2 = I_w$. Set $a = \pi(0)$ (equivalently $\pi(a) = 0$; the fixed-point case $a = 0$ is explicitly included).
+
+Consider two executions of the nonlinear round function with $Q = P$ driven by **the same** arbitrary round-key sequence $\{rk^{(r)}\}_{r \ge 0} \subset \{0, \dots, 2^w - 1\}$:
+$$x^{(r+1)} = \bigl(P(x^{(r)}) + y^{(r)} \bmod 2^w\bigr) \oplus rk^{(r)}, \qquad y^{(r+1)} = P(y^{(r)}) \oplus x^{(r+1)},$$
+$$\tilde{x}^{(r+1)} = \bigl(P(\tilde{x}^{(r)}) + \tilde{y}^{(r)} \bmod 2^w\bigr) \oplus rk^{(r)}, \qquad \tilde{y}^{(r+1)} = P(\tilde{y}^{(r)}) \oplus \tilde{x}^{(r+1)},$$
+and define the XOR output differences $\Delta x^{(r)} = x^{(r)} \oplus \tilde{x}^{(r)}$ and $\Delta y^{(r)} = y^{(r)} \oplus \tilde{y}^{(r)}$.
+
+### Theorem 2 (Exact Carry-Independent $C_3$ Quotient Factor)
+*Let $P$ be any bit-permutation involution ($P^2 = I_w$) on $w$-bit words with $a = \pi(0)$, and define the 2-bit quotient variables*
+$$u_r = \Delta y^{(r)}_0 \in \mathbb{F}_2, \qquad v_r = \Delta x^{(r)}_a \oplus \Delta y^{(r)}_a \in \mathbb{F}_2.$$
+*Then for every pair of initial states $(x^{(0)}, y^{(0)}), (\tilde{x}^{(0)}, \tilde{y}^{(0)}) \in (\mathbb{F}_2^w)^2$, every common round-key sequence $\{rk^{(r)}\}_{r \ge 0}$, and every round $r \ge 0$,*
+$$\begin{pmatrix} u_{r+1} \\ v_{r+1} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} u_r \\ v_r \end{pmatrix} \pmod 2$$
+*holds deterministically (with probability $1$). Since $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$ satisfies $A^2 + A + I_2 = 0$ and $A^3 = I_2$ over $\mathbb{F}_2$, we have $(u_{r+3}, v_{r+3}) = (u_r, v_r)$ identically for all $r \ge 0$.*
+
+**Proof.** First inspect bit $0$ (LSB). Modular addition modulo $2^w$ has zero incoming carry into bit $0$: $(z + y \bmod 2^w)_0 = z_0 \oplus y_0$. Moreover, the common round key bit $rk^{(r)}_0$ cancels in the XOR difference $\Delta x^{(r+1)}_0 = x^{(r+1)}_0 \oplus \tilde{x}^{(r+1)}_0$. Using $(P(z))_0 = z_{\pi(0)} = z_a$, we obtain
+$$\Delta x^{(r+1)}_0 = \Delta\bigl(P(x^{(r)})\bigr)_0 \oplus \Delta y^{(r)}_0 = \Delta x^{(r)}_a \oplus \Delta y^{(r)}_0.$$
+Substituting this into the bit-$0$ component of $y^{(r+1)} = P(y^{(r)}) \oplus x^{(r+1)}$ gives
+$$u_{r+1} = \Delta y^{(r+1)}_0 = \Delta\bigl(P(y^{(r)})\bigr)_0 \oplus \Delta x^{(r+1)}_0 = \Delta y^{(r)}_a \oplus \bigl(\Delta x^{(r)}_a \oplus \Delta y^{(r)}_0\bigr) = u_r \oplus v_r.$$
+Second, inspect bit $a = \pi(0)$. Because $\pi$ is an involution, $\pi(a) = 0$, so $(P(y^{(r)}))_a = y^{(r)}_0$. Taking XOR differences at bit $a$ in $y^{(r+1)} = P(y^{(r)}) \oplus x^{(r+1)}$ yields
+$$\Delta y^{(r+1)}_a = \Delta y^{(r)}_0 \oplus \Delta x^{(r+1)}_a.$$
+XORing both sides with $\Delta x^{(r+1)}_a$ cancels $\Delta x^{(r+1)}_a$—and therefore cancels $rk^{(r)}_a$ together with every nonlinear modular carry entering bit $a$ during $P(x^{(r)}) + y^{(r)} \bmod 2^w$:
+$$v_{r+1} = \Delta x^{(r+1)}_a \oplus \Delta y^{(r+1)}_a = \Delta y^{(r)}_0 = u_r.$$
+This holds for every $a \in \{0, \dots, w-1\}$, including $a = 0$. $\blacksquare$
+
+### Definition of the Observed Two-Word Marginal Energy $E_{\text{total}}(r)$ and Exact Lower Bounds
+
+To match the exact observable computed in `experiments/original_extracted/val_a_c3.py` (lines 73–77), let $p_X^{(r)}, p_Y^{(r)} \colon \mathbb{F}_2^w \to [0, 1]$ denote the **marginal** probability distributions of $\Delta x^{(r)}$ and $\Delta y^{(r)}$ at round $r$, respectively, and define the centered marginal deviation vectors $\delta p_X^{(r)}(z) = p_X^{(r)}(z) - 2^{-w}$ and $\delta p_Y^{(r)}(z) = p_Y^{(r)}(z) - 2^{-w}$. The script concatenates $v^{(r)} = (\delta p_X^{(r)}, \delta p_Y^{(r)}) \in \mathbb{R}^{2 \cdot 2^w}$ and records the squared Euclidean norm:
+$$E_{\text{total}}(r) := \|v^{(r)}\|_2^2 = E_X(r) + E_Y(r),$$
+where
+$$E_X(r) := \sum_{x \in \mathbb{F}_2^w} \bigl(p_X^{(r)}(x) - 2^{-w}\bigr)^2 = 2^{-w} \sum_{0 \neq m \in \mathbb{F}_2^w} \bigl(c_m^X(r)\bigr)^2, \qquad c_m^X(r) = \mathbb{E}\bigl[(-1)^{\langle m, \Delta x^{(r)} \rangle}\bigr],$$
+$$E_Y(r) := \sum_{y \in \mathbb{F}_2^w} \bigl(p_Y^{(r)}(y) - 2^{-w}\bigr)^2 = 2^{-w} \sum_{0 \neq m \in \mathbb{F}_2^w} \bigl(c_m^Y(r)\bigr)^2, \qquad c_m^Y(r) = \mathbb{E}\bigl[(-1)^{\langle m, \Delta y^{(r)} \rangle}\bigr].$$
+
+* **Deterministic Initial Value ($r = 0$):** For any deterministic initial difference $(\Delta x^{(0)}, \Delta y^{(0)})$, both marginals are Dirac point masses, so $E_X(0) = E_Y(0) = (1 - 2^{-w})^2 + (2^w - 1)2^{-2w} = 1 - 2^{-w}$, and
+  $$E_{\text{total}}(0) = 2\bigl(1 - 2^{-w}\bigr).$$
+  For $w = 8$, $E_{\text{total}}(0) = 2(1 - 1/256) = 255/128 = 1.9921875$ (logged to 4 significant digits in `paperA_validationA_log.json` as `1.9922`).
+* **Finite-Sample Monte Carlo Noise Floor:** Under two independent uniform random $w$-bit marginals estimated from $N$ i.i.d. samples, $\mathbb{E}[\hat{E}_X] = \mathbb{E}[\hat{E}_Y] = (1 - 2^{-w})/N$, yielding the expected two-word marginal noise floor
+  $$E_{\text{noise}}(N, w) = \frac{2(1 - 2^{-w})}{N}.$$
+  For $w = 8$ and $N = 200{,}000$, $E_{\text{noise}} = 1.9921875 / 200{,}000 \approx 9.9609 \times 10^{-6}$, matching the observed asymptotic floor ($\approx 8.90 \times 10^{-6}$ to $1.07 \times 10^{-5}$) of the non-involutive controls.
+
+### Corollaries of Theorem 2 for Marginal Deviation Energies
+
+* **Corollary 2.1 (Invariant Subspace Regime, $(u_0, v_0) = (0, 0)$):** If $\Delta y^{(0)}_0 = 0$ and $\Delta x^{(0)}_a = \Delta y^{(0)}_a$, then $(u_r, v_r) = (0, 0)$ for all $r \ge 0$ with probability $1$. Because $\Delta y^{(r)}_0 = 0$ identically, the single-bit Walsh correlation at mask $e_0 = \texttt{0x01}$ satisfies $c_{e_0}^Y(r) = \mathbb{E}[(-1)^{\Delta y^{(r)}_0}] = +1$, forcing
+  $$E_Y(r) \ge 2^{-w}, \qquad E_{\text{total}}(r) = E_X(r) + E_Y(r) \ge 2^{-w} \qquad (\forall r \ge 0).$$
+  Note that the second invariant constraint $\Delta x^{(r)}_a \oplus \Delta y^{(r)}_a = 0$ is a **cross-word** parity constraint: when $a \neq 0$, it forces the joint correlation $\mathbb{E}[(-1)^{\Delta x^{(r)}_a \oplus \Delta y^{(r)}_a}] = +1$, which bounds the **joint** distribution away from uniformity on $\mathbb{F}_2^{2w}$ without forcing any single-word marginal bias in $\Delta x^{(r)}$ alone. Consequently, convergence of the observed sum $E_{\text{total}}(r) \to 2^{-w}$ means strictly that the word marginals satisfy $E_X(r) \to 0$ (marginal uniformization of $\Delta x^{(r)}$) and $E_Y(r) \to 2^{-w}$ (marginal uniformization of $\Delta y^{(r)}$ on the hyperplane $\{y_0 = 0\}$); **it does not imply full conditional uniformization of the joint distribution $(\Delta x^{(r)}, \Delta y^{(r)})$** on the $2^{2w-2}$-element coset $\{u_r = 0, v_r = 0\}$.
+* **Corollary 2.2 (Nonzero Quotient Cycle Regime and Fixed-Point Case $a = 0$):** If $(u_0, v_0) \neq (0, 0)$, then $(u_r, v_r)$ traverses the deterministic period-3 cycle $(0,1) \to (1,0) \to (1,1) \to (0,1)$. In the special case $a = 0$ (`Identity`, $P = I_w$) with initial difference $\Delta x^{(0)} = \texttt{0x01}, \Delta y^{(0)} = \texttt{0x00}$, we have $u_0 = \Delta y^{(0)}_0 = 0$ and $v_0 = \Delta x^{(0)}_0 \oplus \Delta y^{(0)}_0 = 1$, and both $u_r = \Delta y^{(r)}_0$ and $v_r = \Delta x^{(r)}_0 \oplus \Delta y^{(r)}_0$ reside entirely on bit $0$ of the two words, determining $(\Delta x^{(r)}_0, \Delta y^{(r)}_0) = (u_r \oplus v_r, u_r)$ deterministically in every round:
+  * $r \equiv 1 \pmod 3$: $(u_r, v_r) = (1, 0) \implies (\Delta x^{(r)}_0, \Delta y^{(r)}_0) = (1, 1)$, so $|c_{e_0}^X(r)| = |c_{e_0}^Y(r)| = 1$ and $E_{\text{total}}(r) = E_X(r) + E_Y(r) \ge 2^{-w} + 2^{-w} = 2 \cdot 2^{-w}$ ($7.8125 \times 10^{-3}$ for $w=8$).
+  * $r \equiv 2 \pmod 3$: $(u_r, v_r) = (1, 1) \implies (\Delta x^{(r)}_0, \Delta y^{(r)}_0) = (0, 1)$, so $|c_{e_0}^X(r)| = |c_{e_0}^Y(r)| = 1$ and moreover at bit $1$, $\Delta x^{(r)}_0 = 0$ prevents a carry difference from bit $0$ while $\Delta y^{(r-1)}_0$ feeds a deterministic bit-1 coupling in `Identity` ($P = I_w$: specifically, writing $x' = (x + y) \oplus rk$, bit 1 satisfies $\Delta x^{(r+1)}_1 = \Delta x^{(r)}_1 \oplus \Delta y^{(r)}_1 \oplus \Delta\mathrm{carry}_0$; for `Identity` at $r \equiv 2 \pmod 3$, an additional second-bit marginal bias survives, empirically doubling $E_{\text{total}}(r)$ to $\approx 4 \cdot 2^{-8} = 1.5625 \times 10^{-2}$ at $r = 11, 14$).
+  * $r \equiv 0 \pmod 3$ ($r \ge 3$): $(u_r, v_r) = (0, 1) \implies (\Delta x^{(r)}_0, \Delta y^{(r)}_0) = (1, 0)$, so $|c_{e_0}^X(r)| = |c_{e_0}^Y(r)| = 1$ and $E_{\text{total}}(r) \ge 2 \cdot 2^{-w}$ ($7.8125 \times 10^{-3}$ for $w=8$, observed $7.8895 \times 10^{-3}$ at $r = 12$ and $7.8744 \times 10^{-3}$ at $r = 15$).
+
+---
+
+## 4. Empirical Verification and Distinction of Key Conditions
+
+### 4.1 Strict Separation of Three Key Regimes Across Theory and Code
+
+A critical audit requirement is to distinguish the three round-key regimes appearing across our proof and verification suite:
+1. **Arbitrary Common Round-Varying Keys (Theorem 2 Proof):** Theorem 2 holds deterministically for *any* sequence $\{rk^{(r)}\}_{r \ge 0}$ shared between the paired executions $(x^{(r)}, y^{(r)})$ and $(\tilde{x}^{(r)}, \tilde{y}^{(r)})$, whether deterministic, key-scheduled, or independent random per round.
+2. **Independent Random Per-Round Keys (`verification/verify_c3.py`):** The local verification script tests all $4$ involutive permutations (`Identity` $a=0$, `Bit-Reverse` $a=7$, `Nibble-Swap` $a=4$, `Rand-Invol` $a=5$) across all $4$ initial quotient states $(u_0, v_0) \in \{(0,0), (0,1), (1,0), (1,1)\}$, drawing $N = 4{,}096$ random state pairs with unconstrained random non-quotient difference bits and fresh i.i.d. uniform round keys `rk = rng.integers(0, 256, size=N)` at every round for $9$ rounds ($4 \times 4 \times 4{,}096 \times 9 = 589{,}824$ state-round transitions; an earlier notebook run cited in `DRAFT_ARCHIVE.md` tested $N = 20{,}000$ under the same protocol). All $589{,}824$ transitions match $(u_{r+1}, v_{r+1}) = (u_r \oplus v_r, u_r)$ with zero violations (`100.000%` exact agreement).
+3. **Structured Per-Sample Key Schedules (`experiments/original_extracted/val_a_c3.py`):** In Validation A ($N = 200{,}000$, seed `2801`, $R_{\max} = 15$, fixed initial difference $\Delta x^{(0)} = \texttt{0x01}, \Delta y^{(0)} = \texttt{0x00}$), each sample pair draws $(k_0, k_1) \in \{0, \dots, 255\}^2$ uniformly once at $r = 0$ and evolves under one of three common-key modes:
+   * `varying` (default in Table 2): $rk^{(r)} = k_0 \oplus \mathrm{rotl}_8(k_1, r \bmod 8) \oplus \bigl(\texttt{0x37} \cdot (r + 1) \bmod 256\bigr)$;
+   * `const` (Table 3 control): $rk^{(r)} = k_0$ for all $r$;
+   * `zero` (Table 3 control): $rk^{(r)} = 0$ for all $r$.
+
+### 4.2 Validation A-1: Seven-Variant Dichotomy Under `varying` Keys
+
+In `val_a_c3.py`, normalized direction vectors are defined for $r = 1, \dots, 15$ as $\hat{v}^{(r)} = v^{(r)} / (\sqrt{E_{\text{total}}(r)} + 10^{-15})$, lag-$k$ autocorrelation is $C_k = \frac{1}{15 - k}\sum_{r=1}^{15-k} \langle \hat{v}^{(r)}, \hat{v}^{(r+k)} \rangle$, and `Raw DMD` / `Norm DMD` perform rank-4 SVD-based Exact DMD on $[v^{(1)}, \dots, v^{(15)}]$ and $[\hat{v}^{(1)}, \dots, \hat{v}^{(15)}]$, respectively, reporting the largest-magnitude eigenvalue whose phase angle lies in $105^\circ \le |\arg(\lambda)| \le 135^\circ$ (`NONE` if no eigenvalue falls in that sector).
+
+#### Table 2: Algebraic Classification, Autocorrelation, DMD Modes, and Marginal Energy ($w = 8$, $N = 200{,}000$, `varying` Key, $\Delta x^{(0)} = \texttt{0x01}, \Delta y^{(0)} = \texttt{0x00}$)
+
+| Cipher Variant | $a = P(0)$ & $(u_0, v_0)$ | $\mathrm{ord}(B)$ | $B^2+B+I=0$ | $C_3$ | $C_6$ | Raw DMD $C_3$ Mode | Norm DMD $C_3$ Mode | $E_{\text{total}}(12)$ | $E_{\text{total}}(14)$ | $E_{\text{total}}(15)$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Identity** (`id`, `id`) | $a=0$, $(0,1)$ | 3 | True | $+0.6048$ | $+0.6888$ | $0.3084$ ($\pm 112.72^\circ$) | $0.7325$ ($\pm 115.61^\circ$) | $7.8895 \times 10^{-3}$ | $1.5642 \times 10^{-2}$ | $7.8744 \times 10^{-3}$ |
+| **Bit-Reverse** (`rev`, `rev`) | $a=7$, $(0,0)$ | 3 | True | $+0.9192$ | $+0.6790$ | $0.6084$ ($\pm 118.89^\circ$) | $0.9021$ ($\pm 118.74^\circ$) | $4.0724 \times 10^{-3}$ | $3.9872 \times 10^{-3}$ | $3.9393 \times 10^{-3}$ |
+| **Nibble-Swap** (`nib`, `nib`) | $a=4$, $(0,0)$ | 3 | True | $+0.8598$ | $+0.7199$ | $0.3925$ ($\pm 124.95^\circ$) | $0.8052$ ($\pm 123.13^\circ$) | $3.9166 \times 10^{-3}$ | $3.9158 \times 10^{-3}$ | $3.9166 \times 10^{-3}$ |
+| **Rand-Invol** (`rinv`, `rinv`) | $a=5$, $(0,0)$ | 3 | True | $+0.8639$ | $+0.6639$ | $0.4583$ ($\pm 125.91^\circ$) | $0.8827$ ($\pm 122.43^\circ$) | $3.9151 \times 10^{-3}$ | $3.9161 \times 10^{-3}$ | $3.9167 \times 10^{-3}$ |
+| **Mixed ($P \neq Q$)** (`rev`, `nib`) | $P \neq Q$ | 6 | False | $+0.0721$ | $+0.2324$ | `NONE` | $0.6085$ ($\pm 131.56^\circ$) | $1.0125 \times 10^{-5}$ | $9.0505 \times 10^{-6}$ | $9.3989 \times 10^{-6}$ |
+| **Same rot2** (`rot2`, `rot2`) | $P^2 \neq I_8$ | 6 | False | $+0.0172$ | $+0.0042$ | $0.1216$ ($\pm 112.61^\circ$) | `NONE` | $9.9178 \times 10^{-6}$ | $1.0288 \times 10^{-5}$ | $1.0289 \times 10^{-5}$ |
+| **Std ARX** (`rot3`, `rot2`) | $P \neq Q, P^2 \neq I_8$ | 24 | False | $-0.0199$ | $-0.0340$ | `NONE` | `NONE` | $9.5589 \times 10^{-6}$ | $9.9326 \times 10^{-6}$ | $8.9043 \times 10^{-6}$ |
+
+*(All numerical entries in Table 2 are taken verbatim from `results/raw/paperA_validationA_log.json`.)*
+
+Key empirical observations from Table 2:
+1. **Exact Agreement with Marginal Floor $2^{-8}$ vs. Period-3 Oscillation:** For `Nibble-Swap` and `Rand-Invol`, $E_{\text{total}}(12)$ through $E_{\text{total}}(15)$ settle at $3.9151 \times 10^{-3}$ to $3.9167 \times 10^{-3}$, matching the analytical sum of the exact floor plus finite-sample estimation offset $2^{-8} + E_{\text{noise}} \approx 3.90625 \times 10^{-3} + 0.00996 \times 10^{-3} = 3.9162 \times 10^{-3}$ to four significant digits (`Bit-Reverse` decays more slowly along non-quotient modes, reaching $4.0724 \times 10^{-3}$ at $R=12$ and $3.9393 \times 10^{-3}$ at $R=15$). Conversely, `Identity` ($a=0$, $(u_0, v_0)=(0,1)$) never decays to $2^{-8}$, instead oscillating with period $3$ between $\approx 7.87\text{–}7.89 \times 10^{-3}$ ($R = 12, 13, 15$) and $1.5642 \times 10^{-2}$ ($R = 14$).
+2. **Sharp Collapse When Breaking Either Hypothesis:** In `Mixed (P≠Q)` (two distinct involutions `rev` and `nib`, so $P^2 = Q^2 = I_8$ but $P \neq Q$, giving $\mathrm{ord}(B) = 6$), $E_{\text{total}}(12) = 1.0125 \times 10^{-5}$ reaches the Monte Carlo noise floor and $C_3$ drops to $+0.0721$ (with a residual period-6 echo $C_6 = +0.2324$). In `Same rot2` ($P = Q$ but $P^2 \neq I_8$, $\mathrm{ord}(B) = 6$) and `Std ARX` ($\mathrm{ord}(B) = 24$), both $C_3$ and $C_6$ collapse near zero and $E_{\text{total}}(12)$ reaches $\approx 9.56\text{–}9.92 \times 10^{-6}$.
+
+### 4.3 Validation A-2: Key-Schedule Sensitivity (`zero` vs. `const` vs. `varying`)
+
+#### Table 3: Key-Schedule Dependence on Involutive Variants ($N = 200{,}000$, from `paperA_validationA_log.json`)
+
+| Variant | Key Mode | $C_3$ | $C_6$ | $E_{\text{total}}(6)$ | $E_{\text{total}}(12)$ | Raw DMD $|\lambda_{C_3}|$ | Norm DMD $|\lambda_{C_3}|$ |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Bit-Reverse** | `zero` | $+0.9654$ | $+0.9618$ | $0.15053$ | $0.13213$ | $0.7423$ | $0.9982$ |
+| **Bit-Reverse** | `const` | $+0.9661$ | $+0.9609$ | $0.14276$ | $0.12953$ | $0.7338$ | $0.9974$ |
+| **Bit-Reverse** | `varying` | $+0.9192$ | $+0.6790$ | $0.022081$ | $0.0040724$ | $0.6084$ | $0.9021$ |
+| **Nibble-Swap** | `zero` | $+0.7654$ | $+0.6843$ | $0.0059716$ | $0.0046087$ | $0.2599$ | $0.6929$ |
+| **Nibble-Swap** | `const` | $+0.8631$ | $+0.7606$ | $0.0059505$ | $0.0045018$ | $0.3815$ | $0.8155$ |
+| **Nibble-Swap** | `varying` | $+0.8598$ | $+0.7199$ | $0.0039794$ | $0.0039166$ | $0.3925$ | $0.8052$ |
+| **Rand-Invol** | `zero` | $+0.7177$ | $+0.6489$ | $0.012252$ | $0.0053445$ | $0.3356$ | $0.8416$ |
+| **Rand-Invol** | `const` | $+0.8381$ | $+0.7339$ | $0.011673$ | $0.0048723$ | $0.4441$ | $0.9126$ |
+| **Rand-Invol** | `varying` | $+0.8639$ | $+0.6639$ | $0.0052804$ | $0.0039151$ | $0.4583$ | $0.8827$ |
+
+Table 3 illustrates the interplay between Theorem 2 and non-quotient carry mixing: while the lower bound $E_{\text{total}}(R) \ge 2^{-8} = 0.00390625$ holds across all three key schedules by Corollary 2.1, round-varying keys accelerate decay of the *non-quotient* modes toward zero (most notably on `Bit-Reverse`, where `zero` and `const` keys retain large extra marginal energy $E_{\text{total}}(12) \approx 0.130\text{–}0.132$, whereas `varying` keys strip away non-quotient biases down to $0.0040724 \approx 2^{-8}$).
+
+---
+
+## 5. Supporting Combinatorial Note: Dyadic Hierarchy vs. Bit-Reverse Reflection
+
+On the single-word Walsh space $\mathbb{R}^{2^w}$ ($w$ even), let $H_j$ denote the subspace spanned by Walsh characters with $\mathrm{MSB}(m) = j$ ($0 \le j \le w - 1$, $\dim H_j = 2^j$), and let $Q_+ = \frac{1}{2}(I + U_{P_{\text{rev}}})$ denote the orthogonal projector onto the symmetric subspace under bit-reversal $P_{\text{rev}}$. Because $U_{P_{\text{rev}}}$ maps each Walsh basis vector $\chi_m$ to $\chi_{P_{\text{rev}}(m)}$, for $j < w/2$ every mask $m$ with $\mathrm{MSB}(m) = j$ has bit $0$ through bit $j$ potentially active, so if $m_0 = 1$ then $\mathrm{MSB}(P_{\text{rev}}(m)) = w - 1 \neq j$, while even if $m_0 = 0$ its lowest set bit $b \le j < w/2$ maps to $w - 1 - b \ge w/2 > j$. Thus $U_{P_{\text{rev}}}(H_j) \perp H_j$ for all $j < w/2$, implying $\dim(H_j \cap \mathrm{Im}\, Q_+) = 0$ and forcing all principal angles between $H_j$ and $\mathrm{Im}\, Q_+$ to equal $45^\circ$. For upper dyadic levels $j \ge w/2$ with $r = j - w/2$, masks in $H_j$ whose reflected support remains within $\{0, \dots, j\}$ form pairs and palindromes yielding $\dim(H_j \cap \mathrm{Im}\, Q_+) = 2^r(2^r + 1)/2$, with principal angles quantized strictly to $\{0^\circ, 45^\circ, 90^\circ\}$.
+
+---
+
+## 6. Related Work and Positioning
+
+Our results relate to classical symmetric-key cryptanalytic concepts along three axes (bibliographic details to be finalized after primary-source verification):
+1. **Probability-1 Truncated / LSB Differentials in ARX:** It is well known in ARX differential cryptanalysis that the least significant bit of modular addition modulo $2^w$ is linear (carry-free), yielding deterministic 1-round LSB differential relations `[TODO: 文献原本照合後に書誌情報を追記]`. Theorem 2 shows that combining modular addition with a symmetric involutive bit permutation $P = Q$ ($P^2 = I_w$) couples bit $0$ to its partner bit $a = P(0)$ so that *all* carries into bit $a$ cancel across rounds, lifting a 1-round LSB linearity into an all-round, carry-independent 2-bit $C_3$ dynamical factor.
+2. **Invariant Subspace and Nonlinear Invariant Attacks:** Invariant subspace and nonlinear invariant attacks exploit round-invariant subspaces or Boolean polynomials that survive S-box layers under weak or structured round keys `[TODO: 文献原本照合後に書誌情報を追記]`. Unlike key-dependent value invariants in SPN ciphers, Theorem 2 operates on **XOR differences** under **arbitrary common round keys** (requiring no weak-key restriction in the single-key differential setting), while Theorem 1 classifies the underlying $\mathbb{F}_4$-module linearization.
+3. **Rotational / Reflection Cryptanalysis:** Bit-reversal and nibble-swap symmetries break rotation invariance of modular addition (carries propagate strictly from $0 \to w-1$ rather than symmetrically under $P$), which normally destroys high-probability rotational trails `[TODO: 文献原本照合後に書誌情報を追記]`. Theorem 2 demonstrates that despite asymmetric carry propagation, the two-bit quotient $(u_r, v_r)$ remains immune to carry asymmetry.
+
+---
+
+## 7. Limitations and Scope Boundaries
+
+To prevent over-interpretation of our theoretical and empirical findings, we explicitly record five limitations:
+1. **Marginal Energy vs. Full Joint Conditional Uniformity:** The experimental energy metric $E_{\text{total}}(R) = E_X(R) + E_Y(R)$ in `val_a_c3.py` sums the squared $L^2$ deviations of the two $w$-bit **marginal** histograms $\Delta x^{(R)}$ and $\Delta y^{(R)}$ (`512` bins total for $w = 8$), rather than the $2w$-bit joint histogram (`65,536` bins). Consequently, $E_{\text{total}}(R) \to 2^{-w}$ under $(u_0, v_0) = (0, 0)$ establishes marginal convergence ($E_X \to 0, E_Y \to 2^{-w}$) but does **not** prove joint uniformization on the invariant coset $\{(\Delta x, \Delta y) : \Delta y_0 = 0,\, \Delta x_a \oplus \Delta y_a = 0\}$ (where the joint distribution retains total $L^2$ deviation at least $3 \cdot 2^{-2w}$—and under normalized per-domain Parseval conventions, a cross-word correlation $\mathbb{E}[(-1)^{\Delta x_a \oplus \Delta y_a}] = 1$ invisible to $(p_X, p_Y)$).
+2. **Unproven Causal Link Between 2-Bit Quotient Periodicity and Empirical $C_3$ / DMD Modes:** Theorem 2 proves exact period-3 dynamics strictly for the 2-bit quotient $(u_r, v_r)$. Notably, in the $(u_0, v_0) = (0, 0)$ regime (`Bit-Reverse`, `Nibble-Swap`, `Rand-Invol`), the quotient state itself is **stationary** at $(0, 0)$ rather than oscillating with period $3$; the strong empirical lag-3 autocorrelation ($C_3 \in [+0.860, +0.919]$) and complex DMD eigenvalues near $\pm 120^\circ$ ($|\lambda_{C_3}| \in [0.805, 0.902]$) observed on the normalized marginal deviation vectors $\hat{v}^{(r)}$ reflect damped oscillatory modes of the remaining $2w - 2$ carry-coupled coordinates inheriting the $B(P,P)$ skeleton. A rigorous analytical derivation connecting Theorem 2 (or perturbations of Theorem 1 by modular carries) to the finite-round DMD spectrum of $\hat{v}^{(r)}$ remains an open problem. Moreover, once $E_{\text{total}}(r)$ approaches a stationary floor (or the Monte Carlo noise floor, as in `Mixed (P≠Q)` where `Norm DMD` still fits a noisy mode $|\lambda| = 0.6085$ at $131.56^\circ$ despite `Raw DMD = NONE`), vector normalization $\hat{v}^{(r)} = v^{(r)}/\|v^{(r)}\|_2$ amplifies near-floor fluctuations and must not be interpreted in isolation from `Raw DMD` and $E_{\text{total}}(r)$.
+3. **Dependence on Identical Common Round Keys (Single-Key Differential Setting):** Cancellation of $rk^{(r)}_0$ and $rk^{(r)}_a$ in Theorem 2 relies strictly on both paired executions using the **same** round key $rk^{(r)}$ ($\Delta rk^{(r)} = 0$). Under related-key differentials ($\Delta rk^{(r)} \neq 0$) or independent keys across the pair, $(u_{r+1}, v_{r+1})$ receives an affine key-difference forcing term $(\Delta rk^{(r)}_0 \oplus \Delta rk^{(r)}_a,\, 0)$ and $(0, 0)$ is no longer invariant unless $\Delta rk^{(r)}_0 = \Delta rk^{(r)}_a$.
+4. **Non-Applicability to Standard Non-Involutive ARX Ciphers:** Production ARX designs (such as SPECK, ChaCha, SipHash, and BLAKE; `[TODO: 文献原本照合後に書誌情報を追記]`) deliberately employ distinct, non-involutive cyclic rotations ($P \neq Q$ and $P^2 \neq I_w$, except the half-word rotation $w/2$ if used symmetrically on both branches). Theorem 1 proves that such designs lie outside the $B^2 + B + I_{2w} = 0$ locus, and our controls (`Std ARX`, `Same rot2`, `Mixed`) confirm complete absence of the $2^{-w}$ marginal floor. Thus, our theorems serve as a **design-space pathology characterization and structural exclusion principle** (forbidding symmetric involutive bit permutations in two-word ARX rounds), not an attack on standard ciphers.
+5. **Reproducibility Scope of Validation A:** While Theorem 1 and Theorem 2 are algebraically proved and independently verified across $589{,}824$ random-key transitions by `verification/verify_c3.py`, the $N = 200{,}000$ GPU Monte Carlo sweep in `results/raw/paperA_validationA_log.json` (`experiments/original_extracted/val_a_c3.py`, single fixed generator seed `2801`) has been audited for internal consistency against its saved log rather than re-executed across multiple independent Monte Carlo seeds in this revision.
+
+---
+
+## References
+
+* `[TODO: 文献原本照合後に書誌情報を追記]` — Primary bibliographic entries for standard ARX designs (SPECK, ChaCha), truncated/LSB ARX differential cryptanalysis, invariant subspace / nonlinear invariant attacks, rotational cryptanalysis, and Dynamic Mode Decomposition (DMD) are deferred until exact primary-source verification is completed.

@@ -1,6 +1,6 @@
 # Pre-Training Walsh–NTK Spectral Alignment and Bijective $\mathrm{GL}(8, \mathbb{F}_2)$ Basis Realignment in Short-Budget Neural Differential Distinguishers
 
-**Status:** `TECHNICAL_TEXT_FROZEN | LITERATURE_AUDIT_PENDING | FULL_REPRODUCTION_NOT_COMPLETED`  
+**Status:** `TECHNICAL_TEXT_FROZEN | LITERATURE_AUDIT_COMPLETED_V1 | FULL_REPRODUCTION_NOT_COMPLETED`  
 **Manuscript File:** `papers/paper-c-neural-learnability/PAPER_C_REVISED.md` (Technical Freeze Edition)  
 **Primary Evidence Artifacts:** `results/audit_revisions/paperC_audit_revised_log.json`, `experiments/audit_revisions/val_c_audit_revised.py`  
 **Archived Baseline Artifacts:** `results/raw/paperC_validationC_log.json`, `experiments/original_extracted/val_c_ntk.py`
@@ -20,7 +20,7 @@ Using a strict three-way Train / Validation / Test split ($N_{\text{tr}} = 60{,}
 
 ## 1. Introduction and Scope
 
-Neural differential distinguishers train standard neural networks to separate real ciphertext differences ($Y = 1$) from uniform random bitstrings ($Y = 0$) `[TODO: 文献原本照合後に書誌情報を追記]`. Empirically, raw-bit multilayer perceptrons (MLPs) and residual networks succeed on certain round-reduced ARX ciphers yet stall near $50\%$ accuracy on deeper rounds where classical Walsh–Hadamard linear masks or empirical distribution tables still detect non-uniformity `[TODO: 文献原本照合後に書誌情報を追記]`. Parallel theoretical results in machine learning show that gradient-based optimization on Boolean hypercubes exhibits strong spectral bias against higher-degree parity functions `[TODO: 文献原本照合後に書誌情報を追記]`.
+Neural differential distinguishers, introduced by Gohr on round-reduced SPECK32/64 [2, 7], train standard neural networks to separate real ciphertext differences ($Y = 1$) from uniform random bitstrings ($Y = 0$). Empirically, raw-bit multilayer perceptrons (MLPs) and shallow networks rapidly approach empirical likelihood-ratio references on certain round-reduced ARX tasks [2, 7] yet stall near $50\%$ accuracy on deeper rounds where higher-order Boolean Fourier / Walsh–Hadamard parity masks [3] or empirical distribution tables still retain statistically detectable non-uniformity. Parallel theoretical results in machine learning establish that gradient-based training and Neural Tangent Kernels [5] exhibit strong spectral and inductive bias toward low-frequency / low-degree functions [6, 8, 9] and face severe sample- or step-complexity barriers on higher-degree Boolean parities [4, 10], motivating kernel-target alignment diagnostics [1] in the Walsh basis [3, 9].
 
 This paper studies the interaction between **cipher differential Walsh degree** and **coordinate-basis representation** within a controlled 8-bit differential benchmark:
 1. **Analytical Walsh–NTK alignment metric ($A_{\text{NTK}}(0)$):** Prior to MLP training, we weight the split-sample squared Walsh cross-spectrum of the cipher's 8-bit output difference by the analytical Walsh eigenvalues $\mu_{|m|}$ of a reference two-layer ReLU NTK on $\{-1, +1\}^8$.
@@ -136,7 +136,16 @@ Across all $4$ target tasks $\times$ $5$ seeds ($20$ runs total), every persiste
 
 ---
 
-## 5. Limitations and Scope Boundaries
+## 5. Related Work, Limitations, and Scope Boundaries
+
+### 5.1 Related Work and Positioning
+
+We situate our diagnostic results at the intersection of neural differential cryptanalysis, kernel spectral bias, and Boolean parity learning:
+1. **Neural Differential Cryptanalysis on ARX Ciphers:** Following Gohr's neural distinguishers on round-reduced SPECK32/64 [2, 7], neural differential distinguishers are routinely benchmarked against classical differential distribution tables and Boolean Fourier / Walsh–Hadamard approximations [3]. Rather than proposing a new low-data cryptanalytic attack, our 8-bit window benchmark explains *why* fixed-budget raw-bit MLPs underperform an empirical plug-in likelihood-ratio reference (`EmpLLR`) when dominant differential correlations reside on higher-Hamming-weight masks ($|m| \ge 3$).
+2. **Kernel-Target Alignment, NTK Inductive Bias, and Hypercube Harmonics:** Classical kernel-target alignment [1] quantifies how well a data distribution's target spectrum aligns with the leading eigenspaces of a kernel. Within the Neural Tangent Kernel framework [5], rotation-invariant and ReLU kernels exhibit rapid eigenvalue decay and parity-dependent spectral bias across spherical and Boolean hypercube harmonics [6, 8, 9]. Our $A_{\text{NTK}}(0)$ specializes kernel-target energy weighting to the exact Walsh–Hadamard eigenvalues [3, 9] of the reference two-layer ReLU NTK on $\{-1, +1\}^8$.
+3. **Gradient-Based Learning of High-Degree Parities and Bijective Basis Changes:** Gradient-based optimization on high-degree parities exhibits sharp signal-to-noise and computational bottlenecks [4], with finite-width SGD learning parities via delayed feature-emergence dynamics [10]. Because any invertible linear map $L \in \mathrm{GL}(8, \mathbb{F}_2)$ acts bijectively on $\{0, 1\}^8$ and leaves information-theoretic distinguishability invariant while mapping selected high-weight Walsh characters $\chi_m$ [3] onto degree-1 coordinate projections, our paired $\mathrm{GL}(8, \mathbb{F}_2)$ intervention directly tests coordinate-degree barriers without altering input dimensionality or optimal Bayes error.
+
+### 5.2 Limitations and Scope Boundaries
 
 1. **Gap Between Analytical NTK Parameterization and Finite-Width Adam Training:** Our $A_{\text{NTK}}(0)$ weights derive from an analytical NTK parameterization with normalized inner product $(w + \sigma_b^2)^{-1}$ ($\sigma_b^2 = 0.25$) under continuous-time gradient flow, whereas the empirical classifier is a finite-width ($256$) PyTorch MLP initialized with standard uniform weights and trained with **Adam** (whose coordinate-wise second-moment preconditioning is itself basis-dependent). Because rotating high-order parity masks onto single input axes simultaneously increases initial ReLU NTK alignment *and* aligns sparse first-layer gradients with Adam's coordinate axes, our experiments demonstrate the causal effect of the **bijective $\mathrm{GL}(8, \mathbb{F}_2)$ coordinate change** within this training setup, while suggesting—rather than proving—that $A_{\text{NTK}}(0)$ is the sole causal mediator.
 2. **Fixed 10-Task Set and Joint Dependence on Signal Amplitude:** Correlation intervals in Section 4.1 reflect seed variation over a fixed set of $10$ tasks across three related ARX/carry primitives. As `Toy-ARX(80) R=2` and `SPECK32 R=4` demonstrate, large total signal amplitude (`EmpLLR` $> 93\%$) overcomes moderate $A_{\text{NTK}}(0) \approx 2.5\text{–}3.1$, so short-budget accuracy depends jointly on signal amplitude and coordinate alignment.
@@ -156,4 +165,13 @@ Across all $4$ target tasks $\times$ $5$ seeds ($20$ runs total), every persiste
 
 ## References
 
-* `[TODO: 文献原本照合後に書誌情報を追記]` — Primary bibliographic citations for neural differential cryptanalysis (e.g., Gohr; Benamira et al.; subsequent Fourier/Walsh analyses of SPECK distinguishers), Neural Tangent Kernel theory on Boolean hypercubes, and gradient-based parity learning complexity are deferred pending direct primary-source verification.
+1. N. Cristianini, J. Shawe-Taylor, A. Elisseeff, and J. S. Kandola, "On Kernel-Target Alignment," in *Advances in Neural Information Processing Systems (NIPS 2001)*, vol. 14, pp. 367–373, MIT Press, 2002.
+2. R. Beaulieu, D. Shors, J. Smith, S. Treatman-Clark, B. Weeks, and L. Wingers, "The SIMON and SPECK Families of Lightweight Block Ciphers," IACR Cryptology ePrint Archive, Paper 2013/404, 2013 (and *DAC 2015*).
+3. R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014 (DOI: 10.1017/CBO9781139814782; corrected edition arXiv:2105.10386).
+4. S. Shalev-Shwartz, O. Shamir, and S. Shammah, "Failures of Gradient-Based Deep Learning," in *Proceedings of the 34th International Conference on Machine Learning (ICML 2017)*, PMLR 70, 2017 (arXiv:1703.07950).
+5. A. Jacot, F. Gabriel, and C. Hongler, "Neural Tangent Kernel: Convergence and Generalization in Neural Networks," in *Advances in Neural Information Processing Systems (NeurIPS 2018)*, vol. 31, 2018.
+6. N. Rahaman, A. Baratin, D. Arpit, F. Draxler, M. Lin, F. A. Hamprecht, Y. Bengio, and A. Courville, "On the Spectral Bias of Neural Networks," in *Proceedings of the 36th International Conference on Machine Learning (ICML 2019)*, PMLR 97, 2019 (arXiv:1806.08734).
+7. A. Gohr, "Improving Attacks on Round-Reduced Speck32/64 Using Deep Learning," in *Advances in Cryptology — CRYPTO 2019*, LNCS 11693, pp. 150–179, Springer, 2019 (IACR ePrint 2019/037, DOI: 10.1007/978-3-030-26951-7_6).
+8. A. Bietti and J. Mairal, "On the Inductive Bias of Neural Tangent Kernels," in *Advances in Neural Information Processing Systems (NeurIPS 2019)*, vol. 32, 2019 (arXiv:1905.12173).
+9. G. Yang and H. Salman, "A Fine-Grained Spectral Perspective on Neural Networks," arXiv:1907.10599, 2019 (revised 2020).
+10. B. Barak, B. L. Edelman, S. Goel, S. Kakade, E. Malach, and C. Zhang, "Hidden Progress in Deep Learning: SGD Learns Parities Near the Computational Limit," in *Advances in Neural Information Processing Systems (NeurIPS 2022)*, vol. 35, 2022.

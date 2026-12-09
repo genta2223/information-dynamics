@@ -1,6 +1,6 @@
 # Non-Normal Dyadic Response Geometry in ARX Ciphers: Signal Structure, Normalization Bias, and Limits of Coarse-Grained Transport Interpretation
 
-**Status:** `TECHNICAL_TEXT_FROZEN | LITERATURE_AUDIT_PENDING | FULL_REPRODUCTION_NOT_COMPLETED`  
+**Status:** `TECHNICAL_TEXT_FROZEN | LITERATURE_AUDIT_COMPLETED_V1 | FULL_REPRODUCTION_NOT_COMPLETED`  
 **Manuscript File:** `papers/paper-b-dyadic-response/PAPER_B_REVISED.md` (Technical Freeze Edition)  
 **Primary Evidence Artifacts:** `results/audit_revisions/paperB_audit_sensitivity_log.json`, `experiments/audit_revisions/val_b_audit_sensitivity.py`  
 **Archived Baseline Artifacts:** `results/raw/paperB_validationB_log.json`, `experiments/original_extracted/val_b_dyadic.py`
@@ -23,7 +23,7 @@ Numerical stability checks across all $15$ conditions verify zero degenerate col
 
 ## 1. Introduction
 
-Modular addition modulo $2^w$ is triangular (1-Lipschitz in the 2-adic metric; `[TODO: 文献原本照合後に書誌情報を追記]`): carries propagate strictly from least significant bit (LSB, bit $0$) toward most significant bit (MSB, bit $w - 1$). In Addition–Rotation–XOR (ARX) constructions, cyclic bit rotations couple high and low bit positions across rounds. Motivated heuristically by non-Hermitian matrix diagnostics and non-equilibrium Markov chains `[TODO: 文献原本照合後に書誌情報を追記]`, one may probe each input bit $i \in \{0, \dots, L-1\}$ with a single-bit XOR perturbation $e_i$, aggregate the output difference's squared Walsh–Hadamard spectrum into dyadic shells $H_j = \{m \in \{1, \dots, 2^L - 1\} : \mathrm{MSB}(m) = j\}$ ($|H_j| = 2^j$), normalize each column to unit sum (up to numerical regularization), and evaluate directional and non-normality summaries on the resulting $L \times L$ matrix $M^{(R)}$.
+Modular addition modulo $2^w$ is triangular (1-Lipschitz in the 2-adic metric), with differential carry propagation progressing strictly from least significant bit (LSB, bit $0$) toward most significant bit (MSB, bit $w - 1$) [2]. In Addition–Rotation–XOR (ARX) constructions such as SPECK [6]—in contrast to substitution–permutation networks (SPNs) built from small S-boxes and bit permutations [5]—cyclic bit rotations couple high and low bit positions across rounds. Motivated heuristically by non-Hermitian / non-normal operator diagnostics [1, 3] and probability-current / detailed-balance characterizations of non-equilibrium Markov chains [4], one may probe each input bit $i \in \{0, \dots, L-1\}$ with a single-bit XOR perturbation $e_i$, aggregate the output difference's squared Walsh–Hadamard (Boolean Fourier) spectrum [7] into dyadic shells $H_j = \{m \in \{1, \dots, 2^L - 1\} : \mathrm{MSB}(m) = j\}$ ($|H_j| = 2^j$), normalize each column to unit sum (up to numerical regularization), and evaluate directional and non-normality summaries on the resulting $L \times L$ matrix $M^{(R)}$.
 
 A critical methodological question, however, is how such a nonlinear, scale-normalizing estimator behaves under finite sample size $N$: **elementwise nonnegativity clipping $\max(0, \cdot)$ followed by $2^{-j}$ shell-size scaling and column normalization alters zero-mean sampling noise non-uniformly across rows and erases absolute signal amplitude.** Without explicit null controls and unnormalized amplitude tracking, noise-induced apparent structure in attenuated rounds can easily be mistaken for cipher-intrinsic dynamics.
 
@@ -167,11 +167,19 @@ Even in high-amplitude rounds where clipping distortion is $\le 3 \times 10^{-6}
 | **Toy-SPN** | $0.7314,\; 0.7770$ ($R = 2, 3$) | $0.3193,\; 0.3981$ ($R = 2, 3$) | $0.6820,\; 0.6320$ ($R = 2, 3$) | Strong non-closure in `DENS` |
 | **SPECK32** | $0.4637,\; 0.8329,\; 0.9224$ | $0.3220,\; 0.6385,\; 1.0278$ | $0.8860,\; 0.5535,\; 0.3862$ | Breakdown by $R = 3, 4$ (compounded by rank-1 $M^{(1)} = J_{16}/16$) |
 
-Table 3 demonstrates that $M^{(R)}$ **cannot** be interpreted as the $R$-step transition matrix of an autonomous Markov chain on $L$ dyadic states: coarse-graining $2^{2w}$ two-word differential states into $L$ single-window MSB shells discards the unobserved second word as well as intra-shell Walsh phases. (Idealized synthetic lattice chains mentioned in exploratory notes `[TODO: 文献原本照合後に書誌情報を追記]` satisfy semigroup closure by construction and therefore serve only as linear-algebraic reference examples rather than dynamical models of multi-round ciphers; those synthetic lattice scripts were not re-executed in the present study.)
+Table 3 demonstrates that $M^{(R)}$ **cannot** be interpreted as the $R$-step transition matrix of an autonomous Markov chain on $L$ dyadic states: coarse-graining $2^{2w}$ two-word differential states into $L$ single-window MSB shells discards the unobserved second word as well as intra-shell Walsh phases [7]. (Idealized asymmetric lattice hopping models [1] or autonomous non-equilibrium Markov jump processes [4] mentioned as heuristic analogies in exploratory notes satisfy semigroup closure by construction and therefore serve only as linear-algebraic reference examples [3] rather than dynamical models of multi-round ciphers; synthetic lattice scripts from exploratory notes were not re-executed in the present study.)
 
 ---
 
-## 6. Methodological Recommendations and Limitations
+## 6. Related Work, Methodological Recommendations, and Limitations
+
+### 6.1 Related Work and Positioning
+
+Our analysis intersects three established areas while imposing strict finite-sample statistical controls:
+1. **Differential Properties of Modular Addition, ARX, and SPN Primitives:** Exact differential probabilities of modular addition modulo $2^w$ are governed by carry chains moving from LSB toward MSB [2]. We compare an unrotated carry baseline (`Pure-Carry`), a 16-bit toy ARX construction (`Toy-ARX`), a 16-bit S-box/bit-permutation baseline (`Toy-SPN`, using the 4-bit PRESENT S-box structure [5]), and round-reduced `SPECK32` ($w = 16$) [6] through dyadic shells of the Boolean Fourier / Walsh–Hadamard transform [7].
+2. **Non-Normal Operators and Detailed-Balance Diagnostics:** Non-Hermitian localization models [1], departure-from-normality and pseudospectral theory [3], and steady-state probability-current / detailed-balance formulations of irreversible Markov chains [4] assume access to an exact deterministic or autonomous generator. Our pure-noise counterexamples (Table 1) and second-moment bounds (Section 3.2) show that applying these operator summaries naively to nonnegativity-clipped, degree-of-freedom-scaled, column-normalized empirical Walsh matrices induces severe low-$j$ upward-triangle noise skew and erases $1/N$ amplitude attenuation, while Table 3 shows that coarse-grained round-$R$ cipher response matrices violate 1-step Markov semigroup closure.
+
+### 6.2 Methodological Recommendations and Scope Boundaries
 
 1. **Mandatory Null Controls and Per-Column Amplitude Reporting:** Any operator diagnostic computed on column-normalized, nonnegativity-clipped spectral matrices should be accompanied by matched-sample-size uniform noise controls, unnormalized Frobenius norms $\|K_{\text{dens,raw}}\|_F$, and minimum unnormalized column sums so that weak-column amplification is immediately visible.
 2. **Unclipped Signed Diagnostics Near Thermalization:** Because unclipped $K_{\text{dens,raw}}$ has exact zero mean under uniform noise without $\max(0, \cdot)$ low-$j$ drift, directional asymmetries in low-amplitude rounds should be analyzed directly on unnormalized $K_{\text{dens,raw}}$ with multi-seed confidence intervals rather than on column-normalized $M_{\text{dens}}$.
@@ -189,4 +197,10 @@ Table 3 demonstrates that $M^{(R)}$ **cannot** be interpreted as the $R$-step tr
 
 ## References
 
-* `[TODO: 文献原本照合後に書誌情報を追記]` — Primary bibliographic entries for 2-adic T-functions and modular-addition differential properties, non-Hermitian matrix non-normality, reversible Markov chains and detailed-balance currents, and SPECK32/64 specifications are deferred pending direct primary-source verification.
+1. N. Hatano and D. R. Nelson, "Localization Transitions in Non-Hermitian Quantum Mechanics," *Physical Review Letters*, vol. 77, no. 3, pp. 570–573, 1996 (arXiv:cond-mat/9603165, DOI: 10.1103/PhysRevLett.77.570).
+2. H. Lipmaa and S. Moriai, "Efficient Algorithms for Computing Differential Properties of Addition," in *Fast Software Encryption (FSE 2001)*, LNCS 2355, pp. 336–350, Springer, 2002 (IACR ePrint 2001/001).
+3. L. N. Trefethen and M. Embree, *Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators*, Princeton University Press, 2005 (ISBN 978-0-691-11946-5).
+4. R. K. P. Zia and B. Schmittmann, "Probability currents as principal characteristics in the statistical mechanics of non-equilibrium steady states," *Journal of Statistical Mechanics: Theory and Experiment*, vol. 2007, no. 07, P07012, 2007 (arXiv:cond-mat/0701763, DOI: 10.1088/1742-5468/2007/07/P07012).
+5. A. Bogdanov, L. R. Knudsen, G. Leander, C. Paar, A. Poschmann, M. J. B. Robshaw, Y. Seurin, and C. Vikkelsoe, "PRESENT: An Ultra-Lightweight Block Cipher," in *Cryptographic Hardware and Embedded Systems (CHES 2007)*, LNCS 4727, pp. 450–466, Springer, 2007.
+6. R. Beaulieu, D. Shors, J. Smith, S. Treatman-Clark, B. Weeks, and L. Wingers, "The SIMON and SPECK Families of Lightweight Block Ciphers," IACR Cryptology ePrint Archive, Paper 2013/404, 2013 (and *DAC 2015*).
+7. R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press, 2014 (DOI: 10.1017/CBO9781139814782; corrected edition arXiv:2105.10386).

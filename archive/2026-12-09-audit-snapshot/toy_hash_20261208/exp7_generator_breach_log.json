@@ -1,0 +1,83 @@
+{
+  "experiment": "crypto_exp7_generator_discovery_and_breach",
+  "timestamp_utc": "2026-12-07T17:09:33.829319+00:00",
+  "ref_energy_0080": 0.0007275883108377457,
+  "top5_discovered": [
+    {
+      "dm": "0x2801",
+      "dm_int": 10241,
+      "r5_energy": 0.024283,
+      "r6_rewind_1bit_bias": 0.02563,
+      "r6_rewind_1bit_z": 22.92
+    },
+    {
+      "dm": "0x1801",
+      "dm_int": 6145,
+      "r5_energy": 0.005674,
+      "r6_rewind_1bit_bias": 0.01485,
+      "r6_rewind_1bit_z": 13.28
+    },
+    {
+      "dm": "0x6801",
+      "dm_int": 26625,
+      "r5_energy": 0.006754,
+      "r6_rewind_1bit_bias": 0.01317,
+      "r6_rewind_1bit_z": 11.78
+    },
+    {
+      "dm": "0x3801",
+      "dm_int": 14337,
+      "r5_energy": 0.00538,
+      "r6_rewind_1bit_bias": 0.01299,
+      "r6_rewind_1bit_z": 11.62
+    },
+    {
+      "dm": "0x2921",
+      "dm_int": 10529,
+      "r5_energy": 0.00636,
+      "r6_rewind_1bit_bias": 0.01231,
+      "r6_rewind_1bit_z": 11.01
+    }
+  ],
+  "stage2_results": [
+    {
+      "rounds": 5,
+      "dm": "0x2801",
+      "old_0080_ens_pct": 64.515,
+      "resnet_pct": 57.564,
+      "resnet_z": 47.84,
+      "lightgbm_pct": 59.778,
+      "lightgbm_z": 61.84,
+      "ensemble_pct": 58.676,
+      "ensemble_z": 54.87,
+      "breached_5sigma": true,
+      "elapsed_sec": 47.04
+    },
+    {
+      "rounds": 6,
+      "dm": "0x2801",
+      "old_0080_ens_pct": 50.354,
+      "resnet_pct": 52.526,
+      "resnet_z": 22.59,
+      "lightgbm_pct": 55.098,
+      "lightgbm_z": 45.6,
+      "ensemble_pct": 53.333,
+      "ensemble_z": 29.81,
+      "breached_5sigma": true,
+      "elapsed_sec": 73.13
+    },
+    {
+      "rounds": 7,
+      "dm": "0x2801",
+      "old_0080_ens_pct": 50.0,
+      "resnet_pct": 50.05,
+      "resnet_z": 0.45,
+      "lightgbm_pct": 51.141,
+      "lightgbm_z": 10.2,
+      "ensemble_pct": 50.14,
+      "ensemble_z": 1.26,
+      "breached_5sigma": false,
+      "elapsed_sec": 69.59
+    }
+  ]
+}

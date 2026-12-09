@@ -1,0 +1,80 @@
+{
+  "experiment": "crypto_step35_security_bound",
+  "timestamp_utc": "2026-12-07T15:51:40.202932+00:00",
+  "stage1_min_active_sboxes": {
+    "2": {
+      "rounds": 2,
+      "status": "optimal",
+      "min_active_sboxes": 1,
+      "prob_upper_bound_bits": 2,
+      "elapsed_sec": 0.396
+    },
+    "3": {
+      "rounds": 3,
+      "status": "optimal",
+      "min_active_sboxes": 2,
+      "prob_upper_bound_bits": 4,
+      "elapsed_sec": 0.251
+    },
+    "4": {
+      "rounds": 4,
+      "status": "optimal",
+      "min_active_sboxes": 3,
+      "prob_upper_bound_bits": 6,
+      "elapsed_sec": 0.569
+    },
+    "5": {
+      "rounds": 5,
+      "status": "optimal",
+      "min_active_sboxes": 5,
+      "prob_upper_bound_bits": 10,
+      "elapsed_sec": 4.475
+    },
+    "6": {
+      "rounds": 6,
+      "status": "optimal",
+      "min_active_sboxes": 6,
+      "prob_upper_bound_bits": 12,
+      "elapsed_sec": 15.899
+    },
+    "7": {
+      "rounds": 7,
+      "status": "optimal",
+      "min_active_sboxes": 7,
+      "prob_upper_bound_bits": 14,
+      "elapsed_sec": 13.039
+    }
+  },
+  "stage2_exact_cut_search": [
+    {
+      "rounds": 5,
+      "status": "optimal",
+      "weight_neg_log2_p": 13.0,
+      "dm": "0x5000",
+      "dk": "0x2000",
+      "dm_int": 20480,
+      "dk_int": 8192,
+      "elapsed_sec": 74.897,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 1441,
+        "speedup_vs_random": 9.4437376
+      }
+    },
+    {
+      "rounds": 6,
+      "status": "optimal",
+      "weight_neg_log2_p": 14.0,
+      "dm": "0x000F",
+      "dk": "0xC000",
+      "dm_int": 15,
+      "dk_int": 49152,
+      "elapsed_sec": 72.146,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 799,
+        "speedup_vs_random": 5.2363264
+      }
+    }
+  ]
+}

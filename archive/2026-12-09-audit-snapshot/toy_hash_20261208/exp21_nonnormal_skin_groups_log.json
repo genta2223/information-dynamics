@@ -1,0 +1,160 @@
+{
+  "experiment": "crypto_exp21_nonnormal_skin_and_groups",
+  "exp21ad": {
+    "std_arx": {
+      "label": "Standard ARX",
+      "non_normality": 0.9567,
+      "s_max_over_rho": 2.332,
+      "eigvec_cond": 10.82,
+      "transient_amp_curve": [
+        2.332,
+        2.799,
+        2.924,
+        2.939,
+        2.922,
+        2.903,
+        2.893,
+        2.89,
+        2.889,
+        2.889,
+        2.89,
+        2.89
+      ],
+      "skin_eigvec_b0_b7": [
+        0.537,
+        0.223,
+        0.093,
+        0.036,
+        0.035,
+        0.046,
+        0.019,
+        0.011
+      ]
+    },
+    "pure_carry": {
+      "label": "Pure Carry",
+      "non_normality": 0.709,
+      "s_max_over_rho": 1.559,
+      "eigvec_cond": 5.78,
+      "transient_amp_curve": [
+        1.559,
+        1.945,
+        2.072,
+        2.074,
+        2.057,
+        2.049,
+        2.048,
+        2.049,
+        2.05,
+        2.05,
+        2.05,
+        2.049
+      ],
+      "skin_eigvec_b0_b7": [
+        0.283,
+        0.203,
+        0.151,
+        0.114,
+        0.088,
+        0.068,
+        0.053,
+        0.041
+      ]
+    },
+    "toy_spn": {
+      "label": "Toy-SPN",
+      "non_normality": 0.5356,
+      "s_max_over_rho": 1.172,
+      "eigvec_cond": 22.12,
+      "transient_amp_curve": [
+        1.172,
+        1.229,
+        1.267,
+        1.287,
+        1.297,
+        1.301,
+        1.303,
+        1.304,
+        1.305,
+        1.305,
+        1.305,
+        1.305
+      ],
+      "skin_eigvec_b0_b7": [
+        0.618,
+        0.026,
+        0.033,
+        0.183,
+        0.015,
+        0.036,
+        0.037,
+        0.051
+      ]
+    }
+  },
+  "exp21b_cipher_dmd": {
+    "bit_reverse": {
+      "label": "Bit-Reverse (C3 Triangle)",
+      "eigs": [
+        {
+          "re": -0.4985,
+          "im": 0.8632,
+          "abs": 0.9968,
+          "deg": 120.01
+        },
+        {
+          "re": -0.4985,
+          "im": -0.8632,
+          "abs": 0.9968,
+          "deg": -120.01
+        },
+        {
+          "re": 0.9943,
+          "im": 0.0,
+          "abs": 0.9943,
+          "deg": 0.0
+        }
+      ]
+    },
+    "nibble_rot4": {
+      "label": "Nibble Swap rot4 (C3+Mix)",
+      "eigs": [
+        {
+          "re": -0.482,
+          "im": 0.8102,
+          "abs": 0.9427,
+          "deg": 120.75
+        },
+        {
+          "re": -0.482,
+          "im": -0.8102,
+          "abs": 0.9427,
+          "deg": -120.75
+        },
+        {
+          "re": 0.8797,
+          "im": 0.0,
+          "abs": 0.8797,
+          "deg": 0.0
+        }
+      ]
+    },
+    "swap_only": {
+      "label": "Word-Swap + 1b Carry (C2)",
+      "eigs": [
+        {
+          "re": -0.0309,
+          "im": 0.2466,
+          "abs": 0.2486,
+          "deg": 97.15
+        },
+        {
+          "re": -0.0309,
+          "im": -0.2466,
+          "abs": 0.2486,
+          "deg": -97.15
+        }
+      ]
+    }
+  }
+}

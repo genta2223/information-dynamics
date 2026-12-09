@@ -1,0 +1,2 @@
+# Keep archive snapshot byte-exact across platforms (disable CRLF conversion)
+archive/** -text

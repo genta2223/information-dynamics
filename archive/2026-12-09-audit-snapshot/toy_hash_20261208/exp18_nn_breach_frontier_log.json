@@ -1,0 +1,155 @@
+{
+  "experiment": "crypto_exp18_nn_breach_frontier",
+  "timestamp_utc": "2026-12-08T07:20:11.611178+00:00",
+  "dm": "0x2801",
+  "results": [
+    {
+      "rounds": 7,
+      "k_pairs": 1,
+      "n_test_groups": 16000,
+      "math_0x0109_acc": 0.48944,
+      "math_0x0109_z": -2.67,
+      "nn_best_acc": 0.51031,
+      "nn_best_z": 2.61,
+      "history": [
+        {
+          "step": 80,
+          "test_acc": 0.50275,
+          "z_sigma": 0.7
+        },
+        {
+          "step": 160,
+          "test_acc": 0.50219,
+          "z_sigma": 0.55
+        },
+        {
+          "step": 240,
+          "test_acc": 0.51031,
+          "z_sigma": 2.61
+        },
+        {
+          "step": 320,
+          "test_acc": 0.50881,
+          "z_sigma": 2.23
+        },
+        {
+          "step": 400,
+          "test_acc": 0.50613,
+          "z_sigma": 1.55
+        }
+      ],
+      "elapsed_sec": 9.06
+    },
+    {
+      "rounds": 7,
+      "k_pairs": 16,
+      "n_test_groups": 16000,
+      "math_0x0109_acc": 0.46375,
+      "math_0x0109_z": -9.17,
+      "nn_best_acc": 0.53644,
+      "nn_best_z": 9.22,
+      "history": [
+        {
+          "step": 80,
+          "test_acc": 0.498,
+          "z_sigma": -0.51
+        },
+        {
+          "step": 160,
+          "test_acc": 0.52963,
+          "z_sigma": 7.49
+        },
+        {
+          "step": 240,
+          "test_acc": 0.52081,
+          "z_sigma": 5.27
+        },
+        {
+          "step": 320,
+          "test_acc": 0.53519,
+          "z_sigma": 8.9
+        },
+        {
+          "step": 400,
+          "test_acc": 0.53644,
+          "z_sigma": 9.22
+        }
+      ],
+      "elapsed_sec": 4.03
+    },
+    {
+      "rounds": 8,
+      "k_pairs": 64,
+      "n_test_groups": 16000,
+      "math_0x0109_acc": 0.50244,
+      "math_0x0109_z": 0.62,
+      "nn_best_acc": 0.50106,
+      "nn_best_z": 0.27,
+      "history": [
+        {
+          "step": 160,
+          "test_acc": 0.49894,
+          "z_sigma": -0.27
+        },
+        {
+          "step": 320,
+          "test_acc": 0.50106,
+          "z_sigma": 0.27
+        },
+        {
+          "step": 480,
+          "test_acc": 0.50106,
+          "z_sigma": 0.27
+        },
+        {
+          "step": 640,
+          "test_acc": 0.50106,
+          "z_sigma": 0.27
+        },
+        {
+          "step": 800,
+          "test_acc": 0.49894,
+          "z_sigma": -0.27
+        }
+      ],
+      "elapsed_sec": 6.8
+    },
+    {
+      "rounds": 8,
+      "k_pairs": 128,
+      "n_test_groups": 16000,
+      "math_0x0109_acc": 0.50125,
+      "math_0x0109_z": 0.32,
+      "nn_best_acc": 0.50094,
+      "nn_best_z": 0.24,
+      "history": [
+        {
+          "step": 200,
+          "test_acc": 0.49906,
+          "z_sigma": -0.24
+        },
+        {
+          "step": 400,
+          "test_acc": 0.49906,
+          "z_sigma": -0.24
+        },
+        {
+          "step": 600,
+          "test_acc": 0.49906,
+          "z_sigma": -0.24
+        },
+        {
+          "step": 800,
+          "test_acc": 0.50094,
+          "z_sigma": 0.24
+        },
+        {
+          "step": 1000,
+          "test_acc": 0.50094,
+          "z_sigma": 0.24
+        }
+      ],
+      "elapsed_sec": 8.47
+    }
+  ]
+}

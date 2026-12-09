@@ -1,0 +1,99 @@
+{
+  "experiment": "crypto_exp1_phase_transition",
+  "timestamp_utc": "2026-12-07T16:07:25.406423+00:00",
+  "results": [
+    {
+      "rounds": 2,
+      "status": "optimal",
+      "weight_bits": 2,
+      "dm": "0x5000",
+      "dk": "0x5000",
+      "dm_int": 20480,
+      "dk_int": 20480,
+      "elapsed_sec": 0.296,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 500090,
+        "speedup_vs_random": 16386.95
+      }
+    },
+    {
+      "rounds": 3,
+      "status": "optimal",
+      "weight_bits": 4,
+      "dm": "0x0B00",
+      "dk": "0x0200",
+      "dm_int": 2816,
+      "dk_int": 512,
+      "elapsed_sec": 0.774,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 124634,
+        "speedup_vs_random": 4084.01
+      }
+    },
+    {
+      "rounds": 4,
+      "status": "optimal",
+      "weight_bits": 9,
+      "dm": "0x5000",
+      "dk": "0x4000",
+      "dm_int": 20480,
+      "dk_int": 16384,
+      "elapsed_sec": 1.291,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 3882,
+        "speedup_vs_random": 127.21
+      }
+    },
+    {
+      "rounds": 5,
+      "status": "optimal",
+      "weight_bits": 13,
+      "dm": "0x5000",
+      "dk": "0x2000",
+      "dm_int": 20480,
+      "dk_int": 8192,
+      "elapsed_sec": 7.413,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 1441,
+        "speedup_vs_random": 9.44
+      }
+    },
+    {
+      "rounds": 6,
+      "status": "optimal",
+      "weight_bits": 14,
+      "dm": "0x000F",
+      "dk": "0xC000",
+      "dm_int": 15,
+      "dk_int": 49152,
+      "elapsed_sec": 5.953,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 799,
+        "speedup_vs_random": 5.24
+      }
+    },
+    {
+      "rounds": 7,
+      "status": "PROVEN_SAFE (all trails > 15 bits)",
+      "weight_bits": null,
+      "elapsed_sec": 8.008
+    },
+    {
+      "rounds": 8,
+      "status": "PROVEN_SAFE (all trails > 15 bits)",
+      "weight_bits": null,
+      "elapsed_sec": 3.806
+    },
+    {
+      "rounds": 9,
+      "status": "PROVEN_SAFE (all trails > 15 bits)",
+      "weight_bits": null,
+      "elapsed_sec": 2.478
+    }
+  ]
+}

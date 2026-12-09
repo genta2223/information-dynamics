@@ -1,0 +1,104 @@
+{
+  "experiment": "crypto_exp3_linear_parity",
+  "timestamp_utc": "2026-12-07T16:12:08.346854+00:00",
+  "results": [
+    {
+      "rounds": 2,
+      "status": "optimal",
+      "weight_W": 2,
+      "cost_2W_bits": 4,
+      "theory_abs_cor": 0.25,
+      "alpha_m": "0x5000",
+      "alpha_k": "0xF000",
+      "gamma": "0xE000",
+      "am_int": 20480,
+      "ak_int": 61440,
+      "gm_int": 57344,
+      "elapsed_sec": 0.123,
+      "gpu_verification": {
+        "trials": 2000000,
+        "empirical_cor": -0.250013,
+        "abs_empirical_cor": 0.250013,
+        "z_score": 353.57,
+        "detected_5sigma": true
+      }
+    },
+    {
+      "rounds": 3,
+      "status": "optimal",
+      "weight_W": 4,
+      "cost_2W_bits": 8,
+      "theory_abs_cor": 0.0625,
+      "alpha_m": "0x0B70",
+      "alpha_k": "0x0070",
+      "gamma": "0x0B00",
+      "am_int": 2928,
+      "ak_int": 112,
+      "gm_int": 2816,
+      "elapsed_sec": 0.193,
+      "gpu_verification": {
+        "trials": 2000000,
+        "empirical_cor": 0.062635,
+        "abs_empirical_cor": 0.062635,
+        "z_score": 88.58,
+        "detected_5sigma": true
+      }
+    },
+    {
+      "rounds": 4,
+      "status": "optimal",
+      "weight_W": 6,
+      "cost_2W_bits": 12,
+      "theory_abs_cor": 0.015625,
+      "alpha_m": "0x2000",
+      "alpha_k": "0xB000",
+      "gamma": "0xE000",
+      "am_int": 8192,
+      "ak_int": 45056,
+      "gm_int": 57344,
+      "elapsed_sec": 0.426,
+      "gpu_verification": {
+        "trials": 2000000,
+        "empirical_cor": 0.016061,
+        "abs_empirical_cor": 0.016061,
+        "z_score": 22.71,
+        "detected_5sigma": true
+      }
+    },
+    {
+      "rounds": 5,
+      "status": "PROVEN_SAFE (all trails cost 2W > 14 bits)",
+      "weight_W": null,
+      "cost_2W_bits": null,
+      "elapsed_sec": 0.802
+    },
+    {
+      "rounds": 6,
+      "status": "PROVEN_SAFE (all trails cost 2W > 14 bits)",
+      "weight_W": null,
+      "cost_2W_bits": null,
+      "elapsed_sec": 0.635
+    },
+    {
+      "rounds": 7,
+      "status": "PROVEN_SAFE (all trails cost 2W > 14 bits)",
+      "weight_W": null,
+      "cost_2W_bits": null,
+      "elapsed_sec": 0.705
+    },
+    {
+      "rounds": 8,
+      "status": "PROVEN_SAFE (all trails cost 2W > 14 bits)",
+      "weight_W": null,
+      "cost_2W_bits": null,
+      "elapsed_sec": 0.854
+    },
+    {
+      "rounds": 9,
+      "status": "PROVEN_SAFE (all trails cost 2W > 14 bits)",
+      "weight_W": null,
+      "cost_2W_bits": null,
+      "elapsed_sec": 1.06
+    }
+  ]
+}

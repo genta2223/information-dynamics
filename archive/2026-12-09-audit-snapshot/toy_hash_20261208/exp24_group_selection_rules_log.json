@@ -1,0 +1,423 @@
+{
+  "experiment": "crypto_exp24_group_selection_rules",
+  "timestamp_utc": "2026-12-08T15:46:26.074217+00:00",
+  "exp24a": {
+    "w=4": {
+      "Identity (inv)": {
+        "ord_P1": 1,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Bit-Reverse (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Half-Swap (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Random Invol.": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Same rot2 (non-inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "ARX (rot3, rot2)": {
+        "ord_P1": 4,
+        "ord_B": 12,
+        "nnz_B3_xor_I": 32,
+        "nnz_B2_B_I": 32,
+        "fix_subspace_dim": 0
+      }
+    },
+    "w=8": {
+      "Identity (inv)": {
+        "ord_P1": 1,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Bit-Reverse (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Half-Swap (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Random Invol.": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Same rot2 (non-inv)": {
+        "ord_P1": 4,
+        "ord_B": 6,
+        "nnz_B3_xor_I": 80,
+        "nnz_B2_B_I": 32,
+        "fix_subspace_dim": 0
+      },
+      "ARX (rot3, rot2)": {
+        "ord_P1": 8,
+        "ord_B": 24,
+        "nnz_B3_xor_I": 96,
+        "nnz_B2_B_I": 80,
+        "fix_subspace_dim": 0
+      }
+    },
+    "w=16": {
+      "Identity (inv)": {
+        "ord_P1": 1,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Bit-Reverse (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Half-Swap (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Random Invol.": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Same rot2 (non-inv)": {
+        "ord_P1": 8,
+        "ord_B": 12,
+        "nnz_B3_xor_I": 160,
+        "nnz_B2_B_I": 64,
+        "fix_subspace_dim": 0
+      },
+      "ARX (rot3, rot2)": {
+        "ord_P1": 16,
+        "ord_B": 48,
+        "nnz_B3_xor_I": 256,
+        "nnz_B2_B_I": 160,
+        "fix_subspace_dim": 0
+      }
+    },
+    "w=32": {
+      "Identity (inv)": {
+        "ord_P1": 1,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Bit-Reverse (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Half-Swap (inv)": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Random Invol.": {
+        "ord_P1": 2,
+        "ord_B": 3,
+        "nnz_B3_xor_I": 0,
+        "nnz_B2_B_I": 0,
+        "fix_subspace_dim": 0
+      },
+      "Same rot2 (non-inv)": {
+        "ord_P1": 16,
+        "ord_B": 24,
+        "nnz_B3_xor_I": 320,
+        "nnz_B2_B_I": 128,
+        "fix_subspace_dim": 0
+      },
+      "ARX (rot3, rot2)": {
+        "ord_P1": 32,
+        "ord_B": 96,
+        "nnz_B3_xor_I": 512,
+        "nnz_B2_B_I": 320,
+        "fix_subspace_dim": 0
+      }
+    }
+  },
+  "exp24c": {
+    "D3": {
+      "n": 3,
+      "autocorr_full": [
+        -0.286,
+        -0.286,
+        1.0,
+        -0.286,
+        -0.286,
+        1.0,
+        -0.286,
+        -0.286
+      ],
+      "autocorr_even": [
+        -0.636,
+        0.426,
+        1.0,
+        -0.636,
+        0.426,
+        1.0,
+        -0.636,
+        0.426
+      ],
+      "autocorr_odd": [
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "chirality_gap_even": 0.0,
+      "chirality_gap_odd": 0.81459
+    },
+    "D4": {
+      "n": 4,
+      "autocorr_full": [
+        -0.0,
+        -0.333,
+        -0.0,
+        1.0,
+        0.0,
+        -0.333,
+        -0.0,
+        1.0
+      ],
+      "autocorr_even": [
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "autocorr_odd": [
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0
+      ],
+      "chirality_gap_even": 0.0,
+      "chirality_gap_odd": 1.35765
+    }
+  },
+  "exp24df": {
+    "Exact Selective (S_brk=0)": {
+      "S_break": 0.0,
+      "H_sym": [
+        1.7918,
+        1.5749,
+        1.291,
+        1.1599,
+        1.1163,
+        1.1034,
+        1.0999,
+        1.0989,
+        1.0987,
+        1.0986,
+        1.0986,
+        1.0986,
+        1.0986
+      ],
+      "C3_energy_frac": [
+        0.5,
+        0.8167,
+        0.9521,
+        0.9888,
+        0.9975,
+        0.9994,
+        0.9999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Sym-Preserving Pert (\u03b5=0.12)": {
+      "S_break": 1.099e-34,
+      "H_sym": [
+        1.7918,
+        1.5529,
+        1.2742,
+        1.1412,
+        1.0821,
+        1.047,
+        1.0168,
+        0.9851,
+        0.9504,
+        0.9124,
+        0.8715,
+        0.8283,
+        0.7835
+      ],
+      "C3_energy_frac": [
+        0.5,
+        0.8237,
+        0.9523,
+        0.9878,
+        0.9969,
+        0.9992,
+        0.9998,
+        0.9999,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Sym-Breaking Pert (\u03b5=0.12)": {
+      "S_break": 0.01596,
+      "H_sym": [
+        1.7918,
+        1.5691,
+        1.2527,
+        1.1947,
+        1.0902,
+        1.0743,
+        1.1151,
+        1.0927,
+        1.0734,
+        1.1192,
+        1.0912,
+        1.074,
+        1.1189
+      ],
+      "C3_energy_frac": [
+        0.5,
+        0.8092,
+        0.9543,
+        0.9797,
+        0.9992,
+        0.9995,
+        0.9973,
+        0.9989,
+        0.9997,
+        0.9966,
+        0.9993,
+        0.9997,
+        0.9967
+      ]
+    }
+  },
+  "exp24e": {
+    "Bit-Reverse (All 8b)": {
+      "norm_commutator_b0_b7": [
+        0.707,
+        0.707,
+        0.707,
+        0.707,
+        0.685,
+        0.661,
+        0.612,
+        0.5
+      ],
+      "sym_overlap_b0_b7": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.531,
+        0.531,
+        0.531,
+        0.531
+      ]
+    },
+    "Nibble-Swap (rot 4)": {
+      "norm_commutator_b0_b7": [
+        0.707,
+        0.707,
+        0.707,
+        0.707,
+        0.685,
+        0.661,
+        0.612,
+        0.5
+      ],
+      "sym_overlap_b0_b7": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.531,
+        0.531,
+        0.531,
+        0.531
+      ]
+    },
+    "Hi-Nibble-Rev (b4..b7)": {
+      "norm_commutator_b0_b7": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.707,
+        0.707,
+        0.612,
+        0.5
+      ],
+      "sym_overlap_b0_b7": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.5,
+        0.5,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

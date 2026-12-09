@@ -1,0 +1,101 @@
+{
+  "experiment": "crypto_exp6_boundary_resnet_comparison",
+  "timestamp_utc": "2026-12-07T16:51:27.378815+00:00",
+  "device": "cuda",
+  "results": {
+    "Toy-SPN (Strong KS)": [
+      {
+        "rounds": 3,
+        "classical_max_1bit_bias": 0.17564,
+        "classical_1bit_acc_pct": 58.78,
+        "resnet_acc_pct": 76.301,
+        "z_score": 166.34,
+        "detected_5sigma": true,
+        "elapsed_sec": 34.0
+      },
+      {
+        "rounds": 4,
+        "classical_max_1bit_bias": 0.06004,
+        "classical_1bit_acc_pct": 53.0,
+        "resnet_acc_pct": 56.253,
+        "z_score": 39.55,
+        "detected_5sigma": true,
+        "elapsed_sec": 20.24
+      },
+      {
+        "rounds": 5,
+        "classical_max_1bit_bias": 0.01656,
+        "classical_1bit_acc_pct": 50.83,
+        "resnet_acc_pct": 51.656,
+        "z_score": 10.47,
+        "detected_5sigma": true,
+        "elapsed_sec": 20.39
+      },
+      {
+        "rounds": 6,
+        "classical_max_1bit_bias": 0.004,
+        "classical_1bit_acc_pct": 50.2,
+        "resnet_acc_pct": 49.871,
+        "z_score": -0.82,
+        "detected_5sigma": false,
+        "elapsed_sec": 19.84
+      },
+      {
+        "rounds": 7,
+        "classical_max_1bit_bias": 0.00442,
+        "classical_1bit_acc_pct": 50.22,
+        "resnet_acc_pct": 50.184,
+        "z_score": 1.16,
+        "detected_5sigma": false,
+        "elapsed_sec": 19.71
+      }
+    ],
+    "Toy-ARX (Single-Key MSB)": [
+      {
+        "rounds": 3,
+        "classical_max_1bit_bias": 0.37492,
+        "classical_1bit_acc_pct": 68.75,
+        "resnet_acc_pct": 99.267,
+        "z_score": 311.59,
+        "detected_5sigma": true,
+        "elapsed_sec": 19.79
+      },
+      {
+        "rounds": 4,
+        "classical_max_1bit_bias": 0.02446,
+        "classical_1bit_acc_pct": 51.22,
+        "resnet_acc_pct": 80.003,
+        "z_score": 189.76,
+        "detected_5sigma": true,
+        "elapsed_sec": 19.97
+      },
+      {
+        "rounds": 5,
+        "classical_max_1bit_bias": 0.00712,
+        "classical_1bit_acc_pct": 50.36,
+        "resnet_acc_pct": 50.569,
+        "z_score": 3.6,
+        "detected_5sigma": false,
+        "elapsed_sec": 19.94
+      },
+      {
+        "rounds": 6,
+        "classical_max_1bit_bias": 0.00454,
+        "classical_1bit_acc_pct": 50.23,
+        "resnet_acc_pct": 49.686,
+        "z_score": -1.99,
+        "detected_5sigma": false,
+        "elapsed_sec": 19.87
+      },
+      {
+        "rounds": 7,
+        "classical_max_1bit_bias": 0.00422,
+        "classical_1bit_acc_pct": 50.21,
+        "resnet_acc_pct": 49.936,
+        "z_score": -0.4,
+        "detected_5sigma": false,
+        "elapsed_sec": 19.64
+      }
+    ]
+  }
+}

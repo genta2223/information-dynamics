@@ -1,0 +1,247 @@
+{
+  "experiment": "crypto_step25_multiround_differential",
+  "timestamp_utc": "2026-12-07T15:34:37.417437+00:00",
+  "cipher": "16-bit Toy-SPN (PRESENT S-box, 4x4 bit-transpose P-box) in Davies-Meyer mode",
+  "top5_r2_trails": [
+    {
+      "prob": 0.25,
+      "dk": "0x5000"
+    },
+    {
+      "prob": 0.25,
+      "dk": "0x0500"
+    },
+    {
+      "prob": 0.25,
+      "dk": "0x0050"
+    },
+    {
+      "prob": 0.25,
+      "dk": "0x0005"
+    },
+    {
+      "prob": 0.125,
+      "dk": "0x7000"
+    }
+  ],
+  "top5_r3_trails": [
+    {
+      "prob": 0.03125,
+      "dk": "0x0005",
+      "out1": "0x0002",
+      "in2": "0x0004"
+    },
+    {
+      "prob": 0.015625,
+      "dk": "0x0030",
+      "out1": "0x0020",
+      "in2": "0x00E0"
+    },
+    {
+      "prob": 0.015625,
+      "dk": "0x0007",
+      "out1": "0x0003",
+      "in2": "0x000D"
+    },
+    {
+      "prob": 0.015625,
+      "dk": "0x0007",
+      "out1": "0x0002",
+      "in2": "0x000C"
+    },
+    {
+      "prob": 0.0078125,
+      "dk": "0x000F",
+      "out1": "0x0033",
+      "in2": "0x000F"
+    }
+  ],
+  "results": {
+    "R2": {
+      "rounds": 2,
+      "dk": "0x5000",
+      "dm": "0x5000",
+      "trials": 20000,
+      "hits": 4928,
+      "empirical_prob": 0.2464,
+      "random_baseline": 1.52587890625e-05,
+      "speedup_vs_random": 16148.0704,
+      "witnesses": [
+        {
+          "m1": "0x347A",
+          "k1": "0x2C83",
+          "m2": "0x647A",
+          "k2": "0x7C83",
+          "digest": "0x598F"
+        },
+        {
+          "m1": "0x6FF1",
+          "k1": "0x771F",
+          "m2": "0x3FF1",
+          "k2": "0x271F",
+          "digest": "0x5A0E"
+        },
+        {
+          "m1": "0x0D96",
+          "k1": "0x65CE",
+          "m2": "0x5D96",
+          "k2": "0x35CE",
+          "digest": "0xE050"
+        },
+        {
+          "m1": "0x0353",
+          "k1": "0x51BE",
+          "m2": "0x5353",
+          "k2": "0x01BE",
+          "digest": "0x3F36"
+        },
+        {
+          "m1": "0xB7CC",
+          "k1": "0xB01A",
+          "m2": "0xE7CC",
+          "k2": "0xE01A",
+          "digest": "0x522F"
+        },
+        {
+          "m1": "0xEB39",
+          "k1": "0x3FE9",
+          "m2": "0xBB39",
+          "k2": "0x6FE9",
+          "digest": "0x0112"
+        },
+        {
+          "m1": "0xC1CF",
+          "k1": "0x2858",
+          "m2": "0x91CF",
+          "k2": "0x7858",
+          "digest": "0x2AE3"
+        },
+        {
+          "m1": "0x7730",
+          "k1": "0x33B6",
+          "m2": "0x2730",
+          "k2": "0x63B6",
+          "digest": "0xCD72"
+        },
+        {
+          "m1": "0xC29F",
+          "k1": "0x8E52",
+          "m2": "0x929F",
+          "k2": "0xDE52",
+          "digest": "0x7529"
+        },
+        {
+          "m1": "0x5347",
+          "k1": "0xBD88",
+          "m2": "0x0347",
+          "k2": "0xED88",
+          "digest": "0x6BDD"
+        }
+      ],
+      "trail_theory_prob": 0.25
+    },
+    "R3": {
+      "rounds": 3,
+      "dk": "0x0005",
+      "dm": "0x0005",
+      "trials": 200000,
+      "hits": 6336,
+      "empirical_prob": 0.03168,
+      "random_baseline": 1.52587890625e-05,
+      "speedup_vs_random": 2076.18048,
+      "witnesses": [
+        {
+          "m1": "0x7248",
+          "k1": "0x4771",
+          "m2": "0x724D",
+          "k2": "0x4774",
+          "digest": "0x6221"
+        },
+        {
+          "m1": "0x7730",
+          "k1": "0x33B6",
+          "m2": "0x7735",
+          "k2": "0x33B3",
+          "digest": "0x0DC0"
+        },
+        {
+          "m1": "0xB957",
+          "k1": "0x704A",
+          "m2": "0xB952",
+          "k2": "0x704F",
+          "digest": "0xB70E"
+        },
+        {
+          "m1": "0x3AA6",
+          "k1": "0x889D",
+          "m2": "0x3AA3",
+          "k2": "0x8898",
+          "digest": "0xE023"
+        },
+        {
+          "m1": "0xF8A5",
+          "k1": "0xF674",
+          "m2": "0xF8A0",
+          "k2": "0xF671",
+          "digest": "0xCF7C"
+        },
+        {
+          "m1": "0x1DF1",
+          "k1": "0x1F35",
+          "m2": "0x1DF4",
+          "k2": "0x1F30",
+          "digest": "0xDCD1"
+        },
+        {
+          "m1": "0xD8DE",
+          "k1": "0x8DA9",
+          "m2": "0xD8DB",
+          "k2": "0x8DAC",
+          "digest": "0x9C6E"
+        },
+        {
+          "m1": "0x7935",
+          "k1": "0x5333",
+          "m2": "0x7930",
+          "k2": "0x5336",
+          "digest": "0x7D39"
+        },
+        {
+          "m1": "0x85BD",
+          "k1": "0x5B6D",
+          "m2": "0x85B8",
+          "k2": "0x5B68",
+          "digest": "0x6821"
+        },
+        {
+          "m1": "0x02D6",
+          "k1": "0x3692",
+          "m2": "0x02D3",
+          "k2": "0x3697",
+          "digest": "0xFD16"
+        }
+      ],
+      "trail_theory_prob": 0.03125,
+      "trail_detail": {
+        "r0_in_diff": "0x0000 (canceled by dm == dk)",
+        "r1_in_diff": "0x000A",
+        "r1_out_diff": "0x0002",
+        "r1_after_pbox": "0x0010",
+        "r2_key_diff": "0x0014",
+        "r2_in_diff": "0x0004",
+        "r2_out_diff": "0x0005 (canceled by feedforward dm)"
+      }
+    },
+    "R4_same_diff_check": {
+      "rounds": 4,
+      "dk": "0x0005",
+      "dm": "0x0005",
+      "trials": 200000,
+      "hits": 0,
+      "empirical_prob": 0.0,
+      "random_baseline": 1.52587890625e-05,
+      "speedup_vs_random": 0.0,
+      "witnesses": []
+    }
+  }
+}

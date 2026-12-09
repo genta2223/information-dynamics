@@ -1,0 +1,110 @@
+{
+  "experiment": "crypto_paperD_validationD2_plus_calibration_ode",
+  "timestamp_utc": "2026-12-08T17:50:41.584987+00:00",
+  "n_seeds": 5,
+  "part1_eps_sweep": {
+    "eps=0.05": {
+      "z_star": 2.9444,
+      "kl_th_conf": 2.65,
+      "kl_th_orth": 1.325,
+      "cp2_z": 0.625,
+      "cp4_z": 2.9715,
+      "cp2_kl_old": 0.26897,
+      "cp4_kl_old": 0.00179,
+      "cp4_kl0_conf": 2.6762,
+      "cp4_kl0_orth": 1.3426,
+      "Conflicting_R_rec": [
+        96.32,
+        0.47
+      ],
+      "PartialOrth_R_rec": [
+        90.69,
+        3.87
+      ]
+    },
+    "eps=0.15": {
+      "z_star": 1.7346,
+      "kl_th_conf": 1.2142,
+      "kl_th_orth": 0.6071,
+      "cp2_z": 0.4976,
+      "cp4_z": 1.7205,
+      "cp2_kl_old": 0.13336,
+      "cp4_kl_old": 0.00263,
+      "cp4_kl0_conf": 1.207,
+      "cp4_kl0_orth": 0.6056,
+      "Conflicting_R_rec": [
+        96.01,
+        0.58
+      ],
+      "PartialOrth_R_rec": [
+        91.89,
+        3.14
+      ]
+    },
+    "eps=0.3": {
+      "z_star": 0.8473,
+      "kl_th_conf": 0.3389,
+      "kl_th_orth": 0.1695,
+      "cp2_z": 0.3626,
+      "cp4_z": 0.8437,
+      "cp2_kl_old": 0.0294,
+      "cp4_kl_old": 0.00247,
+      "cp4_kl0_conf": 0.3399,
+      "cp4_kl0_orth": 0.1712,
+      "Conflicting_R_rec": [
+        95.44,
+        1.54
+      ],
+      "PartialOrth_R_rec": [
+        90.21,
+        9.83
+      ]
+    }
+  },
+  "part2_ode_2x2": {
+    "Conflicting": {
+      "A": 0.3819,
+      "B": 0.0987,
+      "C": 0.4622,
+      "D": 0.1189,
+      "margin_share_pct": 107.7,
+      "kernel_share_pct": -30.5
+    },
+    "Partial-Orth": {
+      "A": 0.3533,
+      "B": 0.2267,
+      "C": 0.4034,
+      "D": 0.2493,
+      "margin_share_pct": 121.8,
+      "kernel_share_pct": -48.2
+    }
+  },
+  "part2_nmr_paradox": {
+    "Orig_z0": 1.7205,
+    "Shrink_z0": 0.086,
+    "NMR_z0": 0.7652,
+    "Orig_trBody": 6243.9066,
+    "Shrink_trBody": 15.6098,
+    "NMR_trBody": 6970.7151
+  },
+  "part3_fab": {
+    "Disjoint-Orth": {
+      "CP2_FAB": 0.0862,
+      "CP4_FAB": 0.0759,
+      "dFAB": -0.0103,
+      "CP2_Frz": 0.272,
+      "CP4_Frz": 0.2725,
+      "CP2_Ful": 0.1858,
+      "CP4_Ful": 0.1966
+    },
+    "Partial-Orth": {
+      "CP2_FAB": 0.1181,
+      "CP4_FAB": 0.1242,
+      "dFAB": 0.0062,
+      "CP2_Frz": 0.2708,
+      "CP4_Frz": 0.2711,
+      "CP2_Ful": 0.1528,
+      "CP4_Ful": 0.1468
+    }
+  }
+}

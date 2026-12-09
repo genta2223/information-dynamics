@@ -1,0 +1,320 @@
+{
+  "experiment": "crypto_exp5_arx_carry_differential",
+  "timestamp_utc": "2026-12-07T16:41:50.694888+00:00",
+  "avalanche": [
+    {
+      "rounds": 1,
+      "avalanche_pct": 23.43
+    },
+    {
+      "rounds": 2,
+      "avalanche_pct": 52.3
+    },
+    {
+      "rounds": 3,
+      "avalanche_pct": 49.8
+    },
+    {
+      "rounds": 4,
+      "avalanche_pct": 49.92
+    },
+    {
+      "rounds": 5,
+      "avalanche_pct": 49.96
+    },
+    {
+      "rounds": 6,
+      "avalanche_pct": 50.06
+    }
+  ],
+  "single_key_results": [
+    {
+      "rounds": 2,
+      "status": "optimal",
+      "weight_bits": 6,
+      "round_weights": [
+        4,
+        2
+      ],
+      "dm": "0x849C",
+      "dk": "0x0000",
+      "dm_int": 33948,
+      "dk_int": 0,
+      "elapsed_sec": 0.246,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 31449,
+        "speedup_vs_random": 1030.52
+      }
+    },
+    {
+      "rounds": 3,
+      "status": "optimal",
+      "weight_bits": 9,
+      "round_weights": [
+        3,
+        4,
+        2
+      ],
+      "dm": "0x00C2",
+      "dk": "0x0000",
+      "dm_int": 194,
+      "dk_int": 0,
+      "elapsed_sec": 5.618,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 4510,
+        "speedup_vs_random": 147.78
+      }
+    },
+    {
+      "rounds": 4,
+      "status": "feasible",
+      "weight_bits": 12,
+      "round_weights": [
+        2,
+        3,
+        4,
+        3
+      ],
+      "dm": "0x0494",
+      "dk": "0x0000",
+      "dm_int": 1172,
+      "dk_int": 0,
+      "elapsed_sec": 60.006,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 3109,
+        "speedup_vs_random": 20.38
+      }
+    },
+    {
+      "rounds": 5,
+      "status": "feasible",
+      "weight_bits": 14,
+      "round_weights": [
+        0,
+        3,
+        5,
+        5,
+        1
+      ],
+      "dm": "0x0080",
+      "dk": "0x0000",
+      "dm_int": 128,
+      "dk_int": 0,
+      "elapsed_sec": 60.009,
+      "gpu_verification": {
+        "trials": 10000000,
+        "hits": 1761,
+        "speedup_vs_random": 11.54
+      }
+    },
+    {
+      "rounds": 6,
+      "status": "UNKNOWN",
+      "weight_bits": null,
+      "elapsed_sec": 60.043
+    },
+    {
+      "rounds": 7,
+      "status": "UNKNOWN",
+      "weight_bits": null,
+      "elapsed_sec": 60.04
+    },
+    {
+      "rounds": 8,
+      "status": "UNKNOWN",
+      "weight_bits": null,
+      "elapsed_sec": 60.145
+    },
+    {
+      "rounds": 9,
+      "status": "PROVEN_SAFE (> 15 bits)",
+      "weight_bits": null,
+      "elapsed_sec": 47.317
+    }
+  ],
+  "related_key_results": [
+    {
+      "rounds": 2,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.055,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 3,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.126,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 4,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.33,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 5,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.358,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 6,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.174,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 7,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.43,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 8,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.458,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    },
+    {
+      "rounds": 9,
+      "status": "optimal",
+      "weight_bits": 0,
+      "round_weights": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dm": "0x0000",
+      "dk": "0xFFFF",
+      "dm_int": 0,
+      "dk_int": 65535,
+      "elapsed_sec": 0.548,
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 2000000,
+        "speedup_vs_random": 65536.0
+      }
+    }
+  ]
+}

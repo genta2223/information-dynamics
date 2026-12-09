@@ -1,0 +1,200 @@
+{
+  "experiment": "crypto_paperC_validationC_ntk_cryptanalysis",
+  "timestamp_utc": "2026-12-08T17:01:50.608817+00:00",
+  "ntk_eigs_by_hw": {
+    "0": 3.3739096414885745,
+    "1": 1.0353007643266383,
+    "2": 0.133026139376781,
+    "3": 0.0038181707345215856,
+    "4": 0.008708493755703733,
+    "5": 0.002645024288546401,
+    "6": 0.004470033551901603,
+    "7": 0.002344956211909729,
+    "8": 0.0034982680088593994
+  },
+  "c1_real_ciphers": [
+    {
+      "label": "Pure-Carry R=4",
+      "bayes_acc": 79.13,
+      "mlp_acc": 78.83,
+      "mlp_acc40": 78.06,
+      "eta_capture": 0.99,
+      "eta_step40": 0.963,
+      "A_NTK0": 7.88,
+      "eff_deg": 2.14,
+      "top_mask_hex": "0x01",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "Pure-Carry R=6",
+      "bayes_acc": 87.5,
+      "mlp_acc": 87.47,
+      "mlp_acc40": 87.47,
+      "eta_capture": 0.999,
+      "eta_step40": 0.999,
+      "A_NTK0": 11.632,
+      "eff_deg": 1.65,
+      "top_mask_hex": "0x01",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "Toy-ARX(80) R=2",
+      "bayes_acc": 96.88,
+      "mlp_acc": 96.85,
+      "mlp_acc40": 93.92,
+      "eta_capture": 0.999,
+      "eta_step40": 0.937,
+      "A_NTK0": 3.149,
+      "eff_deg": 3.1,
+      "top_mask_hex": "0x01",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "Toy-ARX(80) R=3",
+      "bayes_acc": 69.87,
+      "mlp_acc": 69.7,
+      "mlp_acc40": 68.02,
+      "eta_capture": 0.991,
+      "eta_step40": 0.907,
+      "A_NTK0": 7.592,
+      "eff_deg": 2.23,
+      "top_mask_hex": "0x03",
+      "top_mask_hw": 2
+    },
+    {
+      "label": "Toy-ARX(80) R=4",
+      "bayes_acc": 53.66,
+      "mlp_acc": 52.95,
+      "mlp_acc40": 51.53,
+      "eta_capture": 0.806,
+      "eta_step40": 0.417,
+      "A_NTK0": 2.016,
+      "eff_deg": 2.89,
+      "top_mask_hex": "0x0d",
+      "top_mask_hw": 3
+    },
+    {
+      "label": "Toy-ARX(01) R=2",
+      "bayes_acc": 78.54,
+      "mlp_acc": 78.55,
+      "mlp_acc40": 77.31,
+      "eta_capture": 1.0,
+      "eta_step40": 0.957,
+      "A_NTK0": 7.025,
+      "eff_deg": 2.37,
+      "top_mask_hex": "0x01",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "Toy-ARX(01) R=3",
+      "bayes_acc": 54.32,
+      "mlp_acc": 53.26,
+      "mlp_acc40": 52.77,
+      "eta_capture": 0.755,
+      "eta_step40": 0.641,
+      "A_NTK0": 4.314,
+      "eff_deg": 2.9,
+      "top_mask_hex": "0x04",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "Toy-ARX(01) R=4",
+      "bayes_acc": 50.87,
+      "mlp_acc": 50.28,
+      "mlp_acc40": 50.03,
+      "eta_capture": 0.318,
+      "eta_step40": 0.039,
+      "A_NTK0": 0.744,
+      "eff_deg": 3.45,
+      "top_mask_hex": "0x43",
+      "top_mask_hw": 3
+    },
+    {
+      "label": "SPECK32 R=4",
+      "bayes_acc": 93.28,
+      "mlp_acc": 93.16,
+      "mlp_acc40": 91.29,
+      "eta_capture": 0.997,
+      "eta_step40": 0.954,
+      "A_NTK0": 2.493,
+      "eff_deg": 3.26,
+      "top_mask_hex": "0x02",
+      "top_mask_hw": 1
+    },
+    {
+      "label": "SPECK32 R=5",
+      "bayes_acc": 82.83,
+      "mlp_acc": 82.87,
+      "mlp_acc40": 82.03,
+      "eta_capture": 1.001,
+      "eta_step40": 0.976,
+      "A_NTK0": 7.438,
+      "eff_deg": 2.13,
+      "top_mask_hex": "0x02",
+      "top_mask_hw": 1
+    }
+  ],
+  "c2_bijective_gl": [
+    {
+      "label": "Toy-ARX(80) R=3",
+      "bayes_acc": 69.87,
+      "A_NTK_raw": 7.59,
+      "A_NTK_GL": 13.13,
+      "eff_deg_raw": 2.23,
+      "eff_deg_GL": 1.72,
+      "mlp_raw": 69.7,
+      "mlp_GL": 69.42,
+      "eta_raw": 0.991,
+      "eta_GL": 0.977,
+      "eta40_raw": 0.907,
+      "eta40_GL": 0.963
+    },
+    {
+      "label": "Toy-ARX(80) R=4",
+      "bayes_acc": 53.66,
+      "A_NTK_raw": 2.02,
+      "A_NTK_GL": 15.78,
+      "eff_deg_raw": 2.89,
+      "eff_deg_GL": 1.57,
+      "mlp_raw": 52.95,
+      "mlp_GL": 53.23,
+      "eta_raw": 0.806,
+      "eta_GL": 0.882,
+      "eta40_raw": 0.417,
+      "eta40_GL": 0.848
+    },
+    {
+      "label": "Toy-ARX(01) R=4",
+      "bayes_acc": 50.87,
+      "A_NTK_raw": 0.74,
+      "A_NTK_GL": 10.82,
+      "eff_deg_raw": 3.45,
+      "eff_deg_GL": 2.28,
+      "mlp_raw": 50.28,
+      "mlp_GL": 50.33,
+      "eta_raw": 0.318,
+      "eta_GL": 0.375,
+      "eta40_raw": 0.039,
+      "eta40_GL": 0.375
+    },
+    {
+      "label": "SPECK32 R=5",
+      "bayes_acc": 82.83,
+      "A_NTK_raw": 7.44,
+      "A_NTK_GL": 8.22,
+      "eff_deg_raw": 2.13,
+      "eff_deg_GL": 2.01,
+      "mlp_raw": 82.87,
+      "mlp_GL": 82.84,
+      "eta_raw": 1.001,
+      "eta_GL": 1.0,
+      "eta40_raw": 0.976,
+      "eta40_GL": 0.995
+    }
+  ],
+  "correlations": {
+    "r_ANTK_eta40": 0.6883,
+    "r_ANTK_etafin": 0.6093,
+    "r_EffDeg_eta40": -0.6236
+  }
+}

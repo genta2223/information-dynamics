@@ -1,0 +1,120 @@
+{
+  "experiment": "crypto_step3_milp_differential",
+  "timestamp_utc": "2026-12-07T15:42:39.284470+00:00",
+  "device": "cuda",
+  "random_threshold_bits": 16.0,
+  "results": [
+    {
+      "rounds": 2,
+      "status": "optimal",
+      "elapsed_sec": 0.277,
+      "weight_neg_log2_p": 2.0,
+      "theory_prob": 0.25,
+      "dm": "0x0500",
+      "dk": "0x0500",
+      "dm_int": 1280,
+      "dk_int": 1280,
+      "trail_x": [
+        "0x0000",
+        "0x0A00"
+      ],
+      "trail_y": [
+        "0x0000",
+        "0x0500"
+      ],
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 500889,
+        "empirical_prob": 0.2504445,
+        "speedup_vs_random": 16413.130752,
+        "sample_witness": {
+          "m1": "0x1911",
+          "k1": "0xFD54",
+          "m2": "0x1C11",
+          "k2": "0xF854",
+          "digest": "0x77FF"
+        }
+      }
+    },
+    {
+      "rounds": 3,
+      "status": "optimal",
+      "elapsed_sec": 1.434,
+      "weight_neg_log2_p": 4.0,
+      "theory_prob": 0.0625,
+      "dm": "0x0B00",
+      "dk": "0x0200",
+      "dm_int": 2816,
+      "dk_int": 512,
+      "trail_x": [
+        "0x0900",
+        "0x0000",
+        "0x0800"
+      ],
+      "trail_y": [
+        "0x0400",
+        "0x0000",
+        "0x0B00"
+      ],
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 124813,
+        "empirical_prob": 0.0624065,
+        "speedup_vs_random": 4089.872384,
+        "sample_witness": {
+          "m1": "0x3769",
+          "k1": "0x638D",
+          "m2": "0x3C69",
+          "k2": "0x618D",
+          "digest": "0x26A7"
+        }
+      }
+    },
+    {
+      "rounds": 4,
+      "status": "optimal",
+      "elapsed_sec": 14.363,
+      "weight_neg_log2_p": 9.0,
+      "theory_prob": 0.001953125,
+      "dm": "0x5000",
+      "dk": "0x4000",
+      "dm_int": 20480,
+      "dk_int": 16384,
+      "trail_x": [
+        "0x1000",
+        "0x0008",
+        "0x0010",
+        "0x2000"
+      ],
+      "trail_y": [
+        "0x9000",
+        "0x0003",
+        "0x0090",
+        "0x5000"
+      ],
+      "gpu_verification": {
+        "trials": 2000000,
+        "hits": 3854,
+        "empirical_prob": 0.001927,
+        "speedup_vs_random": 126.287872,
+        "sample_witness": {
+          "m1": "0x0310",
+          "k1": "0xD0F5",
+          "m2": "0x5310",
+          "k2": "0x90F5",
+          "digest": "0x23C5"
+        }
+      }
+    },
+    {
+      "rounds": 5,
+      "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "elapsed_sec": 60.020915269851685
+    },
+    {
+      "rounds": 6,
+      "status": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+      "elapsed_sec": 60.02854633331299
+    }
+  ]
+}

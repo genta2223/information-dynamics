@@ -1,0 +1,43 @@
+{
+  "experiment": "crypto_exp6b_staged_ensemble_arx",
+  "timestamp_utc": "2026-12-07T16:59:22.588206+00:00",
+  "device": "cuda",
+  "results": [
+    {
+      "rounds": 4,
+      "baseline_exp6_pct": 80.003,
+      "staged_resnet_pct": 86.206,
+      "staged_resnet_z": 228.99,
+      "lightgbm_pct": 85.521,
+      "lightgbm_z": 224.65,
+      "ensemble_pct": 86.477,
+      "ensemble_z": 230.7,
+      "breached_5sigma": true,
+      "elapsed_sec": 37.5
+    },
+    {
+      "rounds": 5,
+      "baseline_exp6_pct": 50.569,
+      "staged_resnet_pct": 63.437,
+      "staged_resnet_z": 84.98,
+      "lightgbm_pct": 64.878,
+      "lightgbm_z": 94.1,
+      "ensemble_pct": 64.515,
+      "ensemble_z": 91.8,
+      "breached_5sigma": true,
+      "elapsed_sec": 48.34
+    },
+    {
+      "rounds": 6,
+      "baseline_exp6_pct": 49.686,
+      "staged_resnet_pct": 50.263,
+      "staged_resnet_z": 1.66,
+      "lightgbm_pct": 50.368,
+      "lightgbm_z": 2.33,
+      "ensemble_pct": 50.354,
+      "ensemble_z": 2.24,
+      "breached_5sigma": false,
+      "elapsed_sec": 56.89
+    }
+  ]
+}

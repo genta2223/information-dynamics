@@ -1,0 +1,152 @@
+{
+  "experiment": "crypto_exp4_algebraic_mimc_ntt",
+  "timestamp_utc": "2026-12-07T16:24:21.600992+00:00",
+  "prime_p": 65537,
+  "secret_key": 42193,
+  "results": [
+    {
+      "rounds": 1,
+      "algebraic_degree": 3,
+      "ntt_points": 4,
+      "data_cost_bits": 2.0,
+      "avalanche_pct": 50.29,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.0
+    },
+    {
+      "rounds": 2,
+      "algebraic_degree": 9,
+      "ntt_points": 16,
+      "data_cost_bits": 3.32,
+      "avalanche_pct": 49.89,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.0
+    },
+    {
+      "rounds": 3,
+      "algebraic_degree": 27,
+      "ntt_points": 32,
+      "data_cost_bits": 4.81,
+      "avalanche_pct": 50.09,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.0
+    },
+    {
+      "rounds": 4,
+      "algebraic_degree": 81,
+      "ntt_points": 128,
+      "data_cost_bits": 6.36,
+      "avalanche_pct": 49.85,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.005
+    },
+    {
+      "rounds": 5,
+      "algebraic_degree": 243,
+      "ntt_points": 256,
+      "data_cost_bits": 7.93,
+      "avalanche_pct": 49.86,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.004
+    },
+    {
+      "rounds": 6,
+      "algebraic_degree": 729,
+      "ntt_points": 1024,
+      "data_cost_bits": 9.51,
+      "avalanche_pct": 49.71,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.024
+    },
+    {
+      "rounds": 7,
+      "algebraic_degree": 2187,
+      "ntt_points": 4096,
+      "data_cost_bits": 11.1,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.142
+    },
+    {
+      "rounds": 8,
+      "algebraic_degree": 6561,
+      "ntt_points": 8192,
+      "data_cost_bits": 12.68,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 0.106
+    },
+    {
+      "rounds": 9,
+      "algebraic_degree": 19683,
+      "ntt_points": 32768,
+      "data_cost_bits": 14.26,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 1.224
+    },
+    {
+      "rounds": 10,
+      "algebraic_degree": 59049,
+      "ntt_points": 65536,
+      "data_cost_bits": 15.85,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": 42193,
+      "key_recovered": true,
+      "status": "KEY_RECOVERED",
+      "elapsed_sec": 1.171
+    },
+    {
+      "rounds": 11,
+      "algebraic_degree": 177147,
+      "ntt_points": 65536,
+      "data_cost_bits": 16.0,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": null,
+      "key_recovered": false,
+      "status": "PROVEN_SAFE (deg >= p-1, aliasing collapse)",
+      "elapsed_sec": 0.692
+    },
+    {
+      "rounds": 12,
+      "algebraic_degree": 531441,
+      "ntt_points": 65536,
+      "data_cost_bits": 16.0,
+      "avalanche_pct": 50.0,
+      "prediction_acc_100": 100,
+      "recovered_key": null,
+      "key_recovered": false,
+      "status": "PROVEN_SAFE (deg >= p-1, aliasing collapse)",
+      "elapsed_sec": 0.55
+    }
+  ]
+}

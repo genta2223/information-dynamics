@@ -1,0 +1,292 @@
+{
+  "experiment": "crypto_exp10_vcurve_universality",
+  "timestamp_utc": "2026-12-07T17:50:11.862749+00:00",
+  "n_samples": 2000000,
+  "results": {
+    "Toy-SPN Weak KS (dm=0x5000, dk=0x2000)": {
+      "rows": [
+        {
+          "rounds": 2,
+          "e_net": 348.47871,
+          "chi2_z": 1925105.77,
+          "wht_neff_norm": 0.4255,
+          "fft_neff_norm": 0.5477,
+          "wht_max_amp": 0.75044,
+          "fft_max_amp": 0.55887
+        },
+        {
+          "rounds": 3,
+          "e_net": 24.55686,
+          "chi2_z": 135659.8,
+          "wht_neff_norm": 1.1533,
+          "fft_neff_norm": 1.0641,
+          "wht_max_amp": 0.21048,
+          "fft_max_amp": 0.18299
+        },
+        {
+          "rounds": 4,
+          "e_net": 4.243858,
+          "chi2_z": 23444.41,
+          "wht_neff_norm": 0.5984,
+          "fft_neff_norm": 0.847,
+          "wht_max_amp": 0.04497,
+          "fft_max_amp": 0.03899
+        },
+        {
+          "rounds": 5,
+          "e_net": 0.112612,
+          "chi2_z": 622.1,
+          "wht_neff_norm": 0.3826,
+          "fft_neff_norm": 0.47,
+          "wht_max_amp": 0.0258,
+          "fft_max_amp": 0.01879
+        },
+        {
+          "rounds": 6,
+          "e_net": 0.001646,
+          "chi2_z": 9.09,
+          "wht_neff_norm": 0.9549,
+          "fft_neff_norm": 0.9502,
+          "wht_max_amp": 0.00854,
+          "fft_max_amp": 0.00642
+        },
+        {
+          "rounds": 7,
+          "e_net": 0.000101,
+          "chi2_z": 0.56,
+          "wht_neff_norm": 1.0027,
+          "fft_neff_norm": 0.9963,
+          "wht_max_amp": 0.00315,
+          "fft_max_amp": 0.00222
+        },
+        {
+          "rounds": 8,
+          "e_net": 0.0,
+          "chi2_z": -0.44,
+          "wht_neff_norm": 1.0103,
+          "fft_neff_norm": 1.0039,
+          "wht_max_amp": 0.00322,
+          "fft_max_amp": 0.00277
+        }
+      ],
+      "v_bottom_r": 5,
+      "thermalization_r": 6
+    },
+    "Toy-SPN Strong KS (dm=0x5000, dk=0x8000)": {
+      "rows": [
+        {
+          "rounds": 2,
+          "e_net": 950.547248,
+          "chi2_z": 5251121.35,
+          "wht_neff_norm": 0.517,
+          "fft_neff_norm": 0.5239,
+          "wht_max_amp": 0.8756,
+          "fft_max_amp": 0.76015
+        },
+        {
+          "rounds": 3,
+          "e_net": 286.075079,
+          "chi2_z": 1580368.53,
+          "wht_neff_norm": 1.6131,
+          "fft_neff_norm": 1.2859,
+          "wht_max_amp": 0.48887,
+          "fft_max_amp": 0.47135
+        },
+        {
+          "rounds": 4,
+          "e_net": 19.1324,
+          "chi2_z": 105693.38,
+          "wht_neff_norm": 0.2708,
+          "fft_neff_norm": 0.213,
+          "wht_max_amp": 0.16286,
+          "fft_max_amp": 0.1293
+        },
+        {
+          "rounds": 5,
+          "e_net": 0.274017,
+          "chi2_z": 1513.76,
+          "wht_neff_norm": 0.2738,
+          "fft_neff_norm": 0.3219,
+          "wht_max_amp": 0.04814,
+          "fft_max_amp": 0.04465
+        },
+        {
+          "rounds": 6,
+          "e_net": 0.007714,
+          "chi2_z": 42.62,
+          "wht_neff_norm": 0.7827,
+          "fft_neff_norm": 0.7687,
+          "wht_max_amp": 0.02192,
+          "fft_max_amp": 0.0186
+        },
+        {
+          "rounds": 7,
+          "e_net": 0.0,
+          "chi2_z": -0.15,
+          "wht_neff_norm": 1.0045,
+          "fft_neff_norm": 0.9923,
+          "wht_max_amp": 0.00313,
+          "fft_max_amp": 0.00245
+        },
+        {
+          "rounds": 8,
+          "e_net": 3.4e-05,
+          "chi2_z": 0.19,
+          "wht_neff_norm": 1.005,
+          "fft_neff_norm": 0.9936,
+          "wht_max_amp": 0.00298,
+          "fft_max_amp": 0.00227
+        }
+      ],
+      "v_bottom_r": 4,
+      "thermalization_r": 7
+    },
+    "Toy-ARX Old Diff (dm=0x0080, dk=0x0000)": {
+      "rows": [
+        {
+          "rounds": 2,
+          "e_net": 7743.319179,
+          "chi2_z": 42776525.58,
+          "wht_neff_norm": 0.8412,
+          "fft_neff_norm": 0.737,
+          "wht_max_amp": 1.0,
+          "fft_max_amp": 1.0
+        },
+        {
+          "rounds": 3,
+          "e_net": 289.286994,
+          "chi2_z": 1598112.15,
+          "wht_neff_norm": 0.1948,
+          "fft_neff_norm": 0.2007,
+          "wht_max_amp": 1.0,
+          "fft_max_amp": 1.0
+        },
+        {
+          "rounds": 4,
+          "e_net": 10.608788,
+          "chi2_z": 58606.28,
+          "wht_neff_norm": 0.0359,
+          "fft_neff_norm": 0.057,
+          "wht_max_amp": 1.0,
+          "fft_max_amp": 0.62979
+        },
+        {
+          "rounds": 5,
+          "e_net": 0.713335,
+          "chi2_z": 3940.68,
+          "wht_neff_norm": 0.0046,
+          "fft_neff_norm": 0.0112,
+          "wht_max_amp": 0.56239,
+          "fft_max_amp": 0.36293
+        },
+        {
+          "rounds": 6,
+          "e_net": 0.016597,
+          "chi2_z": 91.68,
+          "wht_neff_norm": 0.6738,
+          "fft_neff_norm": 0.8017,
+          "wht_max_amp": 0.01756,
+          "fft_max_amp": 0.00933
+        },
+        {
+          "rounds": 7,
+          "e_net": 0.000694,
+          "chi2_z": 3.83,
+          "wht_neff_norm": 1.0051,
+          "fft_neff_norm": 0.9971,
+          "wht_max_amp": 0.00307,
+          "fft_max_amp": 0.0023
+        },
+        {
+          "rounds": 8,
+          "e_net": 0.0,
+          "chi2_z": -1.7,
+          "wht_neff_norm": 1.0076,
+          "fft_neff_norm": 0.9994,
+          "wht_max_amp": 0.00308,
+          "fft_max_amp": 0.00225
+        }
+      ],
+      "v_bottom_r": 5,
+      "thermalization_r": 7
+    },
+    "Toy-ARX Gen Diff (dm=0x2801, dk=0x0000)": {
+      "rows": [
+        {
+          "rounds": 2,
+          "e_net": 4501.456672,
+          "chi2_z": 24867459.55,
+          "wht_neff_norm": 1.7497,
+          "fft_neff_norm": 1.3934,
+          "wht_max_amp": 1.0,
+          "fft_max_amp": 1.0
+        },
+        {
+          "rounds": 3,
+          "e_net": 1425.656564,
+          "chi2_z": 7875774.34,
+          "wht_neff_norm": 1.3009,
+          "fft_neff_norm": 1.0507,
+          "wht_max_amp": 0.59997,
+          "fft_max_amp": 0.45278
+        },
+        {
+          "rounds": 4,
+          "e_net": 134.18877,
+          "chi2_z": 741300.88,
+          "wht_neff_norm": 0.7272,
+          "fft_neff_norm": 0.7282,
+          "wht_max_amp": 0.36463,
+          "fft_max_amp": 0.32051
+        },
+        {
+          "rounds": 5,
+          "e_net": 4.163654,
+          "chi2_z": 23001.33,
+          "wht_neff_norm": 0.1168,
+          "fft_neff_norm": 0.1228,
+          "wht_max_amp": 0.25094,
+          "fft_max_amp": 0.18776
+        },
+        {
+          "rounds": 6,
+          "e_net": 0.200211,
+          "chi2_z": 1106.03,
+          "wht_neff_norm": 0.0502,
+          "fft_neff_norm": 0.0747,
+          "wht_max_amp": 0.18785,
+          "fft_max_amp": 0.12446
+        },
+        {
+          "rounds": 7,
+          "e_net": 0.010064,
+          "chi2_z": 55.59,
+          "wht_neff_norm": 0.462,
+          "fft_neff_norm": 0.5378,
+          "wht_max_amp": 0.05432,
+          "fft_max_amp": 0.03465
+        },
+        {
+          "rounds": 8,
+          "e_net": 0.000449,
+          "chi2_z": 2.48,
+          "wht_neff_norm": 1.0052,
+          "fft_neff_norm": 0.9967,
+          "wht_max_amp": 0.00355,
+          "fft_max_amp": 0.00276
+        },
+        {
+          "rounds": 9,
+          "e_net": 5.5e-05,
+          "chi2_z": 0.3,
+          "wht_neff_norm": 1.0017,
+          "fft_neff_norm": 0.9986,
+          "wht_max_amp": 0.00319,
+          "fft_max_amp": 0.00256
+        }
+      ],
+      "v_bottom_r": 6,
+      "thermalization_r": 8
+    }
+  }
+}

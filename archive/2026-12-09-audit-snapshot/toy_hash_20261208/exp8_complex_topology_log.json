@@ -1,0 +1,200 @@
+{
+  "experiment": "crypto_exp8_complex_torus_and_topology",
+  "timestamp_utc": "2026-12-07T17:17:26.187583+00:00",
+  "part_a_spectral": [
+    {
+      "rounds": 4,
+      "wht_z": 364.378,
+      "wht_snr": 77.369,
+      "wht_best_mask": "0x0108",
+      "cfft_rew_z": 295.234,
+      "cfft_rew_snr": 88.653,
+      "cfft_rew_freq": [
+        0,
+        112
+      ],
+      "cfft_sub_z": 250.116,
+      "cfft_sub_snr": 75.105,
+      "cfft_sub_freq": [
+        64,
+        0
+      ],
+      "status": "BREACHED"
+    },
+    {
+      "rounds": 5,
+      "wht_z": 249.176,
+      "wht_snr": 52.908,
+      "wht_best_mask": "0x0109",
+      "cfft_rew_z": 186.501,
+      "cfft_rew_snr": 56.003,
+      "cfft_rew_freq": [
+        0,
+        64
+      ],
+      "cfft_sub_z": 125.549,
+      "cfft_sub_snr": 37.7,
+      "cfft_sub_freq": [
+        64,
+        0
+      ],
+      "status": "BREACHED"
+    },
+    {
+      "rounds": 6,
+      "wht_z": 186.566,
+      "wht_snr": 39.614,
+      "wht_best_mask": "0x0109",
+      "cfft_rew_z": 117.581,
+      "cfft_rew_snr": 35.307,
+      "cfft_rew_freq": [
+        128,
+        112
+      ],
+      "cfft_sub_z": 25.662,
+      "cfft_sub_snr": 7.706,
+      "cfft_sub_freq": [
+        128,
+        128
+      ],
+      "status": "BREACHED"
+    },
+    {
+      "rounds": 7,
+      "wht_z": 54.54,
+      "wht_snr": 11.581,
+      "wht_best_mask": "0x0109",
+      "cfft_rew_z": 34.795,
+      "cfft_rew_snr": 10.448,
+      "cfft_rew_freq": [
+        128,
+        112
+      ],
+      "cfft_sub_z": 5.528,
+      "cfft_sub_snr": 1.66,
+      "cfft_sub_freq": [
+        120,
+        248
+      ],
+      "status": "BREACHED"
+    },
+    {
+      "rounds": 8,
+      "wht_z": 4.304,
+      "wht_snr": 0.914,
+      "wht_best_mask": "0xC6B2",
+      "cfft_rew_z": 3.135,
+      "cfft_rew_snr": 0.941,
+      "cfft_rew_freq": [
+        78,
+        24
+      ],
+      "cfft_sub_z": 3.295,
+      "cfft_sub_snr": 0.989,
+      "cfft_sub_freq": [
+        91,
+        178
+      ],
+      "status": "NOISE FLOOR"
+    },
+    {
+      "rounds": 9,
+      "wht_z": 4.29,
+      "wht_snr": 0.911,
+      "wht_best_mask": "0x4AEC",
+      "cfft_rew_z": 3.287,
+      "cfft_rew_snr": 0.987,
+      "cfft_rew_freq": [
+        15,
+        253
+      ],
+      "cfft_sub_z": 3.383,
+      "cfft_sub_snr": 1.016,
+      "cfft_sub_freq": [
+        236,
+        193
+      ],
+      "status": "NOISE FLOOR"
+    }
+  ],
+  "part_b_topology": [
+    {
+      "rounds": 1,
+      "beta0_mean": 6.12,
+      "giant_ratio_mean": 0.809,
+      "cycle_nodes_mean": 298.4,
+      "image_ratio_mean": 0.6649,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 2,
+      "beta0_mean": 5.38,
+      "giant_ratio_mean": 0.8259,
+      "cycle_nodes_mean": 242.8,
+      "image_ratio_mean": 0.6113,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 3,
+      "beta0_mean": 5.38,
+      "giant_ratio_mean": 0.7968,
+      "cycle_nodes_mean": 340.6,
+      "image_ratio_mean": 0.6224,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 4,
+      "beta0_mean": 5.69,
+      "giant_ratio_mean": 0.7984,
+      "cycle_nodes_mean": 312.3,
+      "image_ratio_mean": 0.6324,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 5,
+      "beta0_mean": 5.94,
+      "giant_ratio_mean": 0.7773,
+      "cycle_nodes_mean": 404.6,
+      "image_ratio_mean": 0.6315,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 6,
+      "beta0_mean": 5.56,
+      "giant_ratio_mean": 0.7686,
+      "cycle_nodes_mean": 295.1,
+      "image_ratio_mean": 0.6317,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 7,
+      "beta0_mean": 5.94,
+      "giant_ratio_mean": 0.7563,
+      "cycle_nodes_mean": 338.4,
+      "image_ratio_mean": 0.632,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 8,
+      "beta0_mean": 5.75,
+      "giant_ratio_mean": 0.7274,
+      "cycle_nodes_mean": 319.5,
+      "image_ratio_mean": 0.6326,
+      "fixed_points_mean": 1.0
+    },
+    {
+      "rounds": 9,
+      "beta0_mean": 6.31,
+      "giant_ratio_mean": 0.7721,
+      "cycle_nodes_mean": 264.6,
+      "image_ratio_mean": 0.6316,
+      "fixed_points_mean": 1.0
+    }
+  ],
+  "flajolet_odlyzko_theory": {
+    "beta0": 6.180358864759535,
+    "giant_ratio": 0.75788,
+    "cycle_nodes": 320.84841915276803,
+    "image_ratio": 0.6321205588285577
+  }
+}

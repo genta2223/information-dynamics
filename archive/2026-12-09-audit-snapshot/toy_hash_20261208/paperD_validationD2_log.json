@@ -1,0 +1,192 @@
+{
+  "experiment": "crypto_paperD_validationD2_causal_decomp",
+  "timestamp_utc": "2026-12-08T17:29:30.339743+00:00",
+  "n_seeds": 10,
+  "bayes_loss": 0.42271,
+  "cp_geom_summary": {
+    "CP2": {
+      "R_NTK_c": 33.106,
+      "W4_c": 0.36949,
+      "R_Phi": 26.507,
+      "A_old_c": 0.00995,
+      "A_head_c": 0.01033,
+      "A_body_c": 0.00847,
+      "head_frac": 0.80526,
+      "w2_norm": 1.12652,
+      "step": 67.0,
+      "old_acc": 84.95,
+      "mean_abs_z": 0.5026
+    },
+    "CP4": {
+      "R_NTK_c": 37.394,
+      "W4_c": 0.3915,
+      "R_Phi": 21.516,
+      "A_old_c": 0.01736,
+      "A_head_c": 0.02105,
+      "A_body_c": 0.01103,
+      "head_frac": 0.63211,
+      "w2_norm": 2.14272,
+      "step": 267.0,
+      "old_acc": 85.0,
+      "mean_abs_z": 1.7371
+    }
+  },
+  "summary_table": {
+    "Partial-Orth": {
+      "Original": {
+        "CP2_auc": 0.1581,
+        "CP4_auc": 0.2382,
+        "CP4_ci95": 0.0048,
+        "CP4_acc40": 52.44
+      },
+      "Shrink": {
+        "CP2_auc": 0.148,
+        "CP4_auc": 0.1502,
+        "CP4_ci95": 0.0037,
+        "CP4_acc40": 70.76
+      },
+      "NormMatchedRand": {
+        "CP2_auc": 0.1484,
+        "CP4_auc": 0.149,
+        "CP4_ci95": 0.0082,
+        "CP4_acc40": 79.31
+      },
+      "ZeroHead": {
+        "CP2_auc": 0.1496,
+        "CP4_auc": 0.1513,
+        "CP4_ci95": 0.0048,
+        "CP4_acc40": 71.3
+      },
+      "HeadReInit": {
+        "CP2_auc": 0.1484,
+        "CP4_auc": 0.1405,
+        "CP4_ci95": 0.0046,
+        "CP4_acc40": 79.29
+      },
+      "SignFlip": {
+        "CP2_auc": 0.1601,
+        "CP4_auc": 0.2392,
+        "CP4_ci95": 0.0052,
+        "CP4_acc40": 53.04
+      },
+      "interaction": {
+        "d_full": -0.0801,
+        "d_reset": 0.0079,
+        "inter_reset_mean": 0.088,
+        "inter_reset_ci95": 0.0049,
+        "inter_shrink_mean": 0.0779,
+        "inter_shrink_ci95": 0.0041
+      }
+    },
+    "Conflicting": {
+      "Original": {
+        "CP2_auc": 0.2698,
+        "CP4_auc": 0.4259,
+        "CP4_ci95": 0.0065,
+        "CP4_acc40": 25.14
+      },
+      "Shrink": {
+        "CP2_auc": 0.0887,
+        "CP4_auc": 0.0696,
+        "CP4_ci95": 0.0019,
+        "CP4_acc40": 85.0
+      },
+      "NormMatchedRand": {
+        "CP2_auc": 0.0923,
+        "CP4_auc": 0.0785,
+        "CP4_ci95": 0.0115,
+        "CP4_acc40": 85.0
+      },
+      "ZeroHead": {
+        "CP2_auc": 0.0806,
+        "CP4_auc": 0.0565,
+        "CP4_ci95": 0.0016,
+        "CP4_acc40": 85.0
+      },
+      "HeadReInit": {
+        "CP2_auc": 0.0861,
+        "CP4_auc": 0.0591,
+        "CP4_ci95": 0.0029,
+        "CP4_acc40": 85.0
+      },
+      "SignFlip": {
+        "CP2_auc": 0.0303,
+        "CP4_auc": 0.0026,
+        "CP4_ci95": 0.0003,
+        "CP4_acc40": 85.0
+      },
+      "interaction": {
+        "d_full": -0.1561,
+        "d_reset": 0.027,
+        "inter_reset_mean": 0.1831,
+        "inter_reset_ci95": 0.0138,
+        "inter_shrink_mean": 0.1752,
+        "inter_shrink_ci95": 0.013
+      }
+    },
+    "Disjoint-Orth": {
+      "Original": {
+        "CP2_auc": 0.186,
+        "CP4_auc": 0.2628,
+        "CP4_ci95": 0.0057,
+        "CP4_acc40": 50.6
+      },
+      "Shrink": {
+        "CP2_auc": 0.1751,
+        "CP4_auc": 0.1841,
+        "CP4_ci95": 0.0072,
+        "CP4_acc40": 62.9
+      },
+      "NormMatchedRand": {
+        "CP2_auc": 0.1839,
+        "CP4_auc": 0.2062,
+        "CP4_ci95": 0.007,
+        "CP4_acc40": 60.22
+      },
+      "ZeroHead": {
+        "CP2_auc": 0.1753,
+        "CP4_auc": 0.184,
+        "CP4_ci95": 0.0068,
+        "CP4_acc40": 62.98
+      },
+      "HeadReInit": {
+        "CP2_auc": 0.1844,
+        "CP4_auc": 0.1937,
+        "CP4_ci95": 0.0045,
+        "CP4_acc40": 60.93
+      },
+      "SignFlip": {
+        "CP2_auc": 0.1892,
+        "CP4_auc": 0.2667,
+        "CP4_ci95": 0.0083,
+        "CP4_acc40": 50.69
+      },
+      "interaction": {
+        "d_full": -0.0768,
+        "d_reset": -0.0093,
+        "inter_reset_mean": 0.0675,
+        "inter_reset_ci95": 0.0039,
+        "inter_shrink_mean": 0.0678,
+        "inter_shrink_ci95": 0.0044
+      }
+    }
+  },
+  "shrink_sweep_mean": {
+    "Partial-Orth": {
+      "0.01": 0.1517,
+      "0.05": 0.1504,
+      "0.1": 0.1521,
+      "0.25": 0.1613,
+      "0.5": 0.1815,
+      "1.0": 0.2383
+    },
+    "Conflicting": {
+      "0.01": 0.0595,
+      "0.05": 0.0699,
+      "0.1": 0.0841,
+      "0.25": 0.1333,
+      "0.5": 0.229,
+      "1.0": 0.4272
+    }
+  }
+}

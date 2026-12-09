@@ -1,0 +1,83 @@
+{
+  "project": "information-dynamics",
+  "freeze_date": "2026-12-09",
+  "release_order": [
+    "A",
+    "D",
+    "B",
+    "C"
+  ],
+  "claims": [
+    {
+      "claim_id": "A-C3-01",
+      "paper": "A",
+      "type": "theorem",
+      "novelty": "candidate",
+      "verification": "verification/verify_c3.py",
+      "evidence": [
+        "results/raw/paperA_validationA_log.json"
+      ]
+    },
+    {
+      "claim_id": "A-C3-02",
+      "paper": "A",
+      "type": "theorem+empirical",
+      "novelty": "candidate",
+      "verification": "verification/verify_c3.py",
+      "evidence": [
+        "results/raw/paperA_validationA_log.json"
+      ]
+    },
+    {
+      "claim_id": "B-TRANS-01",
+      "paper": "B",
+      "type": "empirical",
+      "novelty": "application-candidate",
+      "verification": "verification/verify_transport.py",
+      "evidence": [
+        "results/raw/paperB_validationB_log.json"
+      ]
+    },
+    {
+      "claim_id": "C-LEARN-01",
+      "paper": "C",
+      "type": "empirical",
+      "novelty": "synthesis-candidate",
+      "verification": "verification/verify_learnability.py",
+      "evidence": [
+        "results/raw/paperC_validationC_log.json"
+      ]
+    },
+    {
+      "claim_id": "D-CAL-01",
+      "paper": "D",
+      "type": "analytical+empirical",
+      "novelty": "candidate",
+      "verification": "verification/verify_calibration.py",
+      "evidence": [
+        "results/raw/paperD_validationD2_plus_log.json"
+      ]
+    },
+    {
+      "claim_id": "D-RIGID-02",
+      "paper": "D",
+      "type": "empirical+causal",
+      "novelty": "candidate",
+      "verification": "verification/verify_statistics.py",
+      "evidence": [
+        "results/raw/paperD_validationD2_log.json",
+        "results/raw/paperD_validationD2_plus_log.json"
+      ]
+    },
+    {
+      "claim_id": "D-FAB-03",
+      "paper": "D",
+      "type": "empirical",
+      "novelty": "candidate",
+      "verification": "verification/verify_statistics.py",
+      "evidence": [
+        "results/raw/paperD_validationD2_plus_log.json"
+      ]
+    }
+  ]
+}

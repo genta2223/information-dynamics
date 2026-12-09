@@ -1,0 +1,530 @@
+{
+  "experiment": "crypto_exp25_v3_observability_geometry",
+  "timestamp_utc": "2026-12-08T16:01:33.692073+00:00",
+  "exp25a": {
+    "Bit-Reverse (All 8b)": [
+      {
+        "bit": 0,
+        "dim": 1,
+        "inter_dim": 0,
+        "noncomm_dim": 1,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 1,
+        "dim": 2,
+        "inter_dim": 0,
+        "noncomm_dim": 2,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 2,
+        "dim": 4,
+        "inter_dim": 0,
+        "noncomm_dim": 4,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 3,
+        "dim": 8,
+        "inter_dim": 0,
+        "noncomm_dim": 8,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 4,
+        "dim": 16,
+        "inter_dim": 1,
+        "noncomm_dim": 15,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 5,
+        "dim": 32,
+        "inter_dim": 3,
+        "noncomm_dim": 28,
+        "orth_dim": 1,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 6,
+        "dim": 64,
+        "inter_dim": 10,
+        "noncomm_dim": 48,
+        "orth_dim": 6,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 7,
+        "dim": 128,
+        "inter_dim": 36,
+        "noncomm_dim": 64,
+        "orth_dim": 28,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      }
+    ],
+    "Nibble-Swap (rot 4)": [
+      {
+        "bit": 0,
+        "dim": 1,
+        "inter_dim": 0,
+        "noncomm_dim": 1,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 1,
+        "dim": 2,
+        "inter_dim": 0,
+        "noncomm_dim": 2,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 2,
+        "dim": 4,
+        "inter_dim": 0,
+        "noncomm_dim": 4,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 3,
+        "dim": 8,
+        "inter_dim": 0,
+        "noncomm_dim": 8,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 4,
+        "dim": 16,
+        "inter_dim": 1,
+        "noncomm_dim": 15,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 5,
+        "dim": 32,
+        "inter_dim": 3,
+        "noncomm_dim": 28,
+        "orth_dim": 1,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 6,
+        "dim": 64,
+        "inter_dim": 10,
+        "noncomm_dim": 48,
+        "orth_dim": 6,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 7,
+        "dim": 128,
+        "inter_dim": 36,
+        "noncomm_dim": 64,
+        "orth_dim": 28,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      }
+    ],
+    "Hi-Nibble-Rev (b4..b7)": [
+      {
+        "bit": 0,
+        "dim": 1,
+        "inter_dim": 1,
+        "noncomm_dim": 0,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 1,
+        "dim": 2,
+        "inter_dim": 2,
+        "noncomm_dim": 0,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 2,
+        "dim": 4,
+        "inter_dim": 4,
+        "noncomm_dim": 0,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 3,
+        "dim": 8,
+        "inter_dim": 8,
+        "noncomm_dim": 0,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 4,
+        "dim": 16,
+        "inter_dim": 0,
+        "noncomm_dim": 16,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 5,
+        "dim": 32,
+        "inter_dim": 0,
+        "noncomm_dim": 32,
+        "orth_dim": 0,
+        "s_max": 0.7071,
+        "theta_min_deg": 45.0,
+        "uncertainty_bound": 1.7071
+      },
+      {
+        "bit": 6,
+        "dim": 64,
+        "inter_dim": 16,
+        "noncomm_dim": 48,
+        "orth_dim": 0,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      },
+      {
+        "bit": 7,
+        "dim": 128,
+        "inter_dim": 48,
+        "noncomm_dim": 64,
+        "orth_dim": 16,
+        "s_max": 1.0,
+        "theta_min_deg": 0.0,
+        "uncertainty_bound": 2.0
+      }
+    ]
+  },
+  "exp25b": {
+    "rho_T": 0.92671,
+    "mk_norms": [
+      0.37685,
+      0.18226,
+      0.18179,
+      0.18222,
+      0.1109,
+      0.12883,
+      0.13535,
+      0.07992,
+      0.09322,
+      0.10212,
+      0.05847,
+      0.06836,
+      0.07763,
+      0.04364,
+      0.05086,
+      0.05941,
+      0.0333,
+      0.03843
+    ],
+    "mk_traces": [
+      -0.25214,
+      -0.14546,
+      0.21784,
+      -0.09495,
+      -0.09152,
+      0.15944,
+      -0.06676,
+      -0.06869,
+      0.11508,
+      -0.0466,
+      -0.05149,
+      0.0833,
+      -0.03226,
+      -0.03871,
+      0.06037,
+      -0.02215,
+      -0.02923,
+      0.04379
+    ],
+    "lag_errors": {
+      "0": 1.305,
+      "1": 1.267,
+      "2": 1.235,
+      "3": 1.277,
+      "6": 1.301,
+      "9": 1.364,
+      "12": 1.203,
+      "18": 0.7816,
+      "29": 1.54e-15
+    },
+    "hankel_dmd_top4": [
+      {
+        "abs": 0.853,
+        "deg": 116.1
+      },
+      {
+        "abs": 0.853,
+        "deg": -116.1
+      },
+      {
+        "abs": 0.7166,
+        "deg": 0.0
+      },
+      {
+        "abs": 0.5572,
+        "deg": 23.83
+      }
+    ]
+  },
+  "exp25c": {
+    "Diagonal Decay (Normal)": {
+      "O_b6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "R_eff_W": [
+        2.0,
+        1.999,
+        1.997,
+        1.994,
+        1.99,
+        1.987,
+        1.985,
+        1.983,
+        1.981,
+        1.979,
+        1.978,
+        1.977
+      ],
+      "min_eig": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "align_with_K": [
+        0.9206,
+        0.9311,
+        0.9392,
+        0.9455,
+        0.9502,
+        0.9537,
+        0.9564,
+        0.9583,
+        0.9598,
+        0.9609,
+        0.9617,
+        0.9623
+      ],
+      "obs_by_bit_n12": [
+        3.5307,
+        2.6053,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "Non-Normal Skin (ARX-like)": {
+      "O_b6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.00098,
+        0.00834,
+        0.02842,
+        0.0617,
+        0.10208,
+        0.1413,
+        0.17341
+      ],
+      "R_eff_W": [
+        2.0,
+        2.418,
+        2.662,
+        2.874,
+        3.069,
+        3.248,
+        3.414,
+        3.566,
+        3.705,
+        3.827,
+        3.929,
+        4.01
+      ],
+      "min_eig": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.16e-05,
+        5.67e-05,
+        0.00014,
+        0.000249,
+        0.000367,
+        0.00048
+      ],
+      "align_with_K": [
+        0.9206,
+        0.8732,
+        0.8209,
+        0.7826,
+        0.7546,
+        0.7336,
+        0.7177,
+        0.7055,
+        0.696,
+        0.6887,
+        0.6832,
+        0.6792
+      ],
+      "obs_by_bit_n12": [
+        1.2539,
+        1.8466,
+        0.9513,
+        0.6016,
+        0.4136,
+        0.2833,
+        0.1734,
+        0.0832
+      ]
+    },
+    "Cyclic Group (C8)": {
+      "O_b6": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2785,
+        0.49417,
+        0.49417,
+        0.49417,
+        0.49417,
+        0.49417,
+        0.49417
+      ],
+      "R_eff_W": [
+        2.0,
+        2.817,
+        3.729,
+        4.624,
+        5.476,
+        6.271,
+        7.0,
+        7.198,
+        7.124,
+        7.057,
+        7.044,
+        7.061
+      ],
+      "min_eig": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.216,
+        0.383,
+        0.383,
+        0.383,
+        0.383,
+        0.383
+      ],
+      "align_with_K": [
+        0.9206,
+        0.7985,
+        0.7412,
+        0.7044,
+        0.6815,
+        0.6677,
+        0.6596,
+        0.6925,
+        0.7176,
+        0.7116,
+        0.7035,
+        0.6973
+      ],
+      "obs_by_bit_n12": [
+        1.2964,
+        2.0039,
+        1.5518,
+        1.2017,
+        0.8841,
+        0.6381,
+        0.4942,
+        0.3827
+      ]
+    }
+  }
+}
